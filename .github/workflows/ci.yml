@@ -40,6 +40,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Component test coverage
+        run: pnpm check:tests
+
       - name: Test
         run: pnpm test
 

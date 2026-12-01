@@ -185,7 +185,7 @@ pnpm changeset    # 변경사항 기록 (릴리스용)
 - [x] Dialog
 - [x] Select
 - [x] Tooltip
-- [ ] 컴포넌트별 키보드·axe 테스트
+- [x] 컴포넌트별 키보드·axe 테스트 (`pnpm check:tests`로 누락 방지)
 - [x] 다크모드 토글 스토리 보강 (System/Light/Dark, 라이트·다크 나란히 보기)
 
 ### 3주차: 릴리스

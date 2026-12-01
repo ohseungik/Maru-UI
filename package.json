@@ -11,6 +11,7 @@
   "scripts": {
     "dev": "turbo run dev --filter=@ohseungik/maru-docs",
     "build": "turbo run build",
+    "check:tests": "node scripts/check-component-tests.mjs",
     "size": "node scripts/size-report.mjs",
     "verify:pack": "node scripts/verify-pack.mjs",
     "test": "turbo run test",

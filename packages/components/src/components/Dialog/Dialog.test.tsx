@@ -227,4 +227,17 @@ describe('Dialog', () => {
     );
     await expectNoA11yViolations(baseElement);
   });
+
+  it('closes from its close button with the keyboard (Enter and Space)', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(<Example onClose={onClose} />);
+    screen.getByRole('button', { name: 'Close' }).focus();
+
+    await user.keyboard('{Enter}');
+    await user.keyboard(' ');
+
+    // The parent keeps it open here, so each activation asks again.
+    expect(onClose).toHaveBeenCalledTimes(2);
+  });
 });

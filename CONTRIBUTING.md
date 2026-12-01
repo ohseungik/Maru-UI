@@ -44,6 +44,7 @@ ci: cache Playwright browsers
    - 키보드 조작 (Tab, Enter, Space 등 해당 패턴에 맞는 키)
    - 비활성, 로딩 같은 상태 동작
    - `expectNoA11yViolations`를 이용한 axe 검사
+   - 테스트 파일과 스토리, axe 검사, (조작하는 컴포넌트는) 키보드 테스트가 있는지는 `pnpm check:tests`가 확인합니다. 조작하는 컴포넌트라면 [`scripts/check-component-tests.mjs`](./scripts/check-component-tests.mjs)의 `interactive` 목록에 이름을 추가하세요.
 4. `src/index.ts`에서 컴포넌트와 타입을 내보냅니다. 여기에 있는 것이 공개 API입니다.
 5. `apps/docs/stories/<Name>.stories.tsx`에 스토리를 추가하고, 컴포넌트 설명에 **왜 이런 API인지**를 한두 문장으로 적습니다.
 6. 사용자에게 영향이 있는 변경이면 `pnpm changeset`을 실행합니다.

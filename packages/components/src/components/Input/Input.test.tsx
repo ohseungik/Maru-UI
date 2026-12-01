@@ -83,4 +83,18 @@ describe('Input', () => {
     const { container } = render(<Input aria-label="Name" />);
     await expectNoA11yViolations(container);
   });
+
+  it('leaves the tab order when disabled', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Input aria-label="Name" disabled />
+        <button type="button">Next</button>
+      </>,
+    );
+
+    await user.tab();
+
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
+  });
 });

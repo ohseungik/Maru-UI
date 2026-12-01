@@ -221,4 +221,49 @@ describe('Select', () => {
     );
     await expectNoA11yViolations(container);
   });
+
+  it('is reachable with the keyboard', async () => {
+    const user = userEvent.setup();
+    render(
+      <Select aria-label="City">
+        <Options />
+      </Select>,
+    );
+
+    await user.tab();
+
+    expect(screen.getByRole('combobox')).toHaveFocus();
+  });
+
+  it('leaves the tab order when disabled', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Select aria-label="City" disabled>
+          <Options />
+        </Select>
+        <button type="button">Next</button>
+      </>,
+    );
+
+    await user.tab();
+
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
+  });
+
+  it('has no accessibility violations when invalid or disabled', async () => {
+    const { container } = render(
+      <>
+        <Field label="City" error="Pick one.">
+          <Select placeholder="Choose a city">
+            <Options />
+          </Select>
+        </Field>
+        <Select aria-label="Country" disabled>
+          <Options />
+        </Select>
+      </>,
+    );
+    await expectNoA11yViolations(container);
+  });
 });

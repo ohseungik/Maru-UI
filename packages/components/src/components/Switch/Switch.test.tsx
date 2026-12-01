@@ -111,4 +111,18 @@ describe('Switch', () => {
 
     await expectNoA11yViolations(container);
   });
+
+  it('leaves the tab order when disabled', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Switch disabled>Locked</Switch>
+        <button type="button">Next</button>
+      </>,
+    );
+
+    await user.tab();
+
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
+  });
 });
