@@ -9,7 +9,10 @@ import { Meta } from '@storybook/addon-docs/blocks';
 ## 요구사항
 
 - **React 18 이상** (`peerDependencies`). React 19에서 개발하고 테스트합니다.
-- **최신 브라우저.** Dialog는 네이티브 `<dialog>`, Tooltip과 Popover는 Popover API를 사용합니다. Popover API가 없는 브라우저에서는 이 둘이 최상위 레이어 없이 일반 요소로 표시됩니다.
+- **최신 브라우저.** 모든 기능이 동작하는 기준은 대략 Chrome·Edge 114, Safari 17, Firefox 125 이상입니다. 이유는 아래 세 가지이고, 정확한 버전은 [caniuse](https://caniuse.com)에서 확인하세요.
+  - Tooltip과 Popover는 Popover API(Chrome 114, Safari 17, Firefox 125)를 사용합니다. 없는 브라우저에서는 이 둘이 최상위 레이어 없이 일반 요소로 표시됩니다.
+  - Skeleton은 `lh` 단위를, 일부 스타일은 `color-mix()`를 사용합니다. 둘 다 2023년 이후의 브라우저에서 지원됩니다.
+  - Dialog는 네이티브 `<dialog>`라서 위 기준보다 오래된 브라우저에서도 동작합니다.
 - 번들러는 ESM과 CSS 파일 import를 지원하면 무엇이든 괜찮습니다. (Vite, Next.js, webpack 등)
 
 ## 설치
@@ -68,6 +71,35 @@ import { Field, Input } from '@ohseungik/maru-ui';
 
 `Select`도 같은 방식으로 `Field` 안에서 라벨과 에러를 이어받습니다. `Field` 없이 쓸 때는 `aria-label`로 이름을 직접 붙여 주세요.
 
+## 떠 있는 UI, 무엇을 쓸까
+
+| 컴포넌트 | 언제                                                       | 안에 넣을 수 있는 것               |
+| -------- | ---------------------------------------------------------- | ---------------------------------- |
+| Tooltip  | 버튼에 붙는 짧은 보조 설명                                 | 글자만 (조작할 수 있는 것은 안 됨) |
+| Popover  | 클릭으로 여는 작은 패널. 뒤쪽 페이지는 계속 조작할 수 있음 | 입력, 버튼 등 무엇이든             |
+| Dialog   | 답해야 다음으로 갈 수 있는 중요한 확인. 뒤쪽 페이지를 막음 | 무엇이든                           |
+| Toast    | 방금 일어난 일을 잠깐 알림                                 | 짧은 글과 버튼 하나                |
+
+## 알림(Toast)
+
+`ToastProvider`로 앱 전체를 한 번 감싸고, 어디서든 `useToast`로 토스트를 띄웁니다.
+
+```tsx
+import { Button, ToastProvider, useToast } from '@ohseungik/maru-ui';
+
+// 앱의 루트에서 한 번
+<ToastProvider>
+  <App />
+</ToastProvider>;
+
+function SaveButton() {
+  const { toast } = useToast();
+  return <Button onClick={() => toast({ title: '저장했습니다.' })}>저장</Button>;
+}
+```
+
+오류는 `tone: 'danger'`로 띄우면 스크린리더가 바로 읽습니다. 버튼(`action`)이 있는 토스트는 자동으로 닫히지 않습니다. `ToastProvider` 밖에서 `useToast`를 부르면 오류가 납니다.
+
 ## 테마
 
 라이트와 다크 테마를 지원합니다. 기본적으로 OS 설정을 따르고, 루트 요소에 `data-theme`를 지정하면 고정할 수 있습니다.
@@ -80,6 +112,15 @@ import { Field, Input } from '@ohseungik/maru-ui';
 
 ```ts
 document.documentElement.dataset.theme = 'dark';
+```
+
+선택을 기억하려면 값을 저장해 두었다가 첫 화면이 그려지기 전에 적용하세요. 늦게 적용하면 잠깐 다른 테마가 보입니다.
+
+```ts
+const saved = localStorage.getItem('theme');
+if (saved === 'light' || saved === 'dark') {
+  document.documentElement.dataset.theme = saved;
+}
 ```
 
 테마는 Semantic 토큰 단계에서만 바뀌므로, 컴포넌트를 수정할 필요가 없습니다. 이 문서 상단 툴바의 **Theme** 메뉴로 직접 전환해 볼 수 있습니다.
@@ -101,6 +142,7 @@ import '@ohseungik/maru-ui/styles.css';
 - **스타일이 하나도 안 보입니다.** `styles.css`를 불러왔는지 확인하세요. 컴포넌트가 JS로 스타일을 주입하지 않습니다.
 - **색이 적용되지 않고 브라우저 기본 모양으로 보입니다.** `@ohseungik/maru-tokens/css`를 불러오지 않았을 때 생깁니다.
 - **다크 모드가 OS를 따라가지 않습니다.** 루트 요소에 `data-theme="light"`가 고정되어 있는지 확인하세요.
+- **`useToast must be used inside a <ToastProvider>` 오류가 납니다.** `useToast`를 부르는 컴포넌트가 `ToastProvider` 안에 있어야 합니다. 앱의 루트에서 감싸 주세요.
 - **아이콘만 있는 버튼을 axe가 "이름이 없다"고 지적합니다.** `aria-label`을 붙이세요. Tooltip은 이름을 대신하지 않습니다. ([접근성 원칙](?path=/docs/accessibility--docs) 참고)
 
 ## 다음에 볼 것
