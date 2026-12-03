@@ -9,7 +9,7 @@
 [![license](https://img.shields.io/github/license/ohseungik/Maru-UI)](./LICENSE)
 [![npm](https://img.shields.io/npm/v/@ohseungik/maru-ui)](https://www.npmjs.com/package/@ohseungik/maru-ui)
 
-**[📖 문서 / Storybook 보기](https://ohseungik.github.io/Maru-UI/)**
+**[📖 문서 / Storybook 보기](https://ohseungik.github.io/Maru-UI/)** · **[💬 채팅 데모 보기](https://ohseungik.github.io/Maru-UI/demo/)**
 
 <!-- 데모 GIF 또는 스크린샷을 README 상단에 두면 효과적입니다.
 ![demo](./docs/assets/demo.gif)
@@ -41,6 +41,7 @@
 | [`@ohseungik/maru-tokens`](./packages/tokens) | JSON 디자인 토큰 → CSS 변수 (light / dark) + 타입이 있는 JS 값 |
 | [`@ohseungik/maru-ui`](./packages/components) | React 컴포넌트 (ESM, 타입 포함)                                |
 | [`apps/docs`](./apps/docs)                    | Storybook 기반 문서 사이트 (GitHub Pages 배포)                 |
+| [`apps/demo`](./apps/demo)                    | 이 디자인 시스템만으로 만든 채팅 화면 데모 (Pages `/demo/`)    |
 
 ## 빠른 시작
 
@@ -69,7 +70,7 @@ export function App() {
 
 다크모드는 기본적으로 OS 설정을 따르고, 루트 요소의 `data-theme="light | dark"` 속성으로 고정할 수 있습니다.
 
-Next.js App Router의 Server Component에서도 import 할 수 있도록 빌드 결과물에 `"use client"`를 넣어 두었습니다. 실제 Next.js 앱에서의 검증은 데모 앱 단계에서 진행합니다.
+Next.js App Router의 Server Component에서도 import 할 수 있도록 빌드 결과물에 `"use client"`를 넣어 두었습니다. 실제 Next.js 앱에서의 검증은 아직 하지 않았습니다. (데모 앱은 Vite로 만들었습니다.)
 
 ## 토큰 구조
 
@@ -158,7 +159,8 @@ pnpm changeset    # 변경사항 기록 (릴리스용)
 │  ├─ tokens/        # 디자인 토큰 (JSON → CSS 변수, 대비율 테스트)
 │  └─ components/    # React 컴포넌트 (Vite 라이브러리 빌드)
 ├─ apps/
-│  └─ docs/          # Storybook 문서 사이트
+│  ├─ docs/          # Storybook 문서 사이트
+│  └─ demo/          # 채팅 화면 데모 (Vite)
 ├─ docs/adr/         # 설계 결정 기록
 ├─ .changeset/       # 릴리스 변경 기록
 └─ .github/          # CI, Pages, 릴리스 워크플로
@@ -202,7 +204,7 @@ pnpm changeset    # 변경사항 기록 (릴리스용)
 
 ### 이후
 
-- [ ] 이 디자인 시스템을 사용하는 AI 채팅 UI 데모 앱 (`apps/`)
+- [x] 이 디자인 시스템을 사용하는 채팅 UI 데모 앱 (`apps/demo`, 모의 스트리밍)
 
 ## 설계 결정 기록 (ADR)
 

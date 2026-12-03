@@ -1,0 +1,27 @@
+{
+  "name": "@ohseungik/maru-demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A scripted chat screen built only with Maru UI, to see the components used together.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ohseungik/maru-tokens": "workspace:*",
+    "@ohseungik/maru-ui": "workspace:*",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "~5.9.0",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

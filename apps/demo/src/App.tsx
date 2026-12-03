@@ -1,0 +1,242 @@
+import {
+  Button,
+  Dialog,
+  Field,
+  Heading,
+  Input,
+  Popover,
+  Select,
+  Stack,
+  Switch,
+  Text,
+  useToast,
+} from '@ohseungik/maru-ui';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import styles from './App.module.css';
+import { SPEEDS, useChat, type Speed } from './chat/useChat';
+import { Message } from './Message';
+import { useTheme } from './theme';
+
+const SUGGESTIONS = [
+  'What makes Maru UI accessible?',
+  'How do themes work?',
+  'Why build on native elements?',
+];
+
+/** How close to the bottom counts as "reading the latest", in pixels. */
+const STICK_DISTANCE = 80;
+
+export function App() {
+  const [speed, setSpeed] = useState<Speed>('normal');
+  const [theme, setTheme] = useTheme();
+  const { messages, isStreaming, send, stop, regenerate, clear } = useChat(speed);
+  const { toast } = useToast();
+
+  const [draft, setDraft] = useState('');
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
+  const stickToBottom = useRef(true);
+  const refocusAfterClose = useRef(false);
+
+  // Follow new text down the page, unless the reader has scrolled up to read something.
+  useEffect(() => {
+    const log = logRef.current;
+    if (log && stickToBottom.current) log.scrollTop = log.scrollHeight;
+  }, [messages]);
+
+  const handleScroll = () => {
+    const log = logRef.current;
+    if (!log) return;
+    stickToBottom.current = log.scrollHeight - log.scrollTop - log.clientHeight < STICK_DISTANCE;
+  };
+
+  // A modal dialog hands focus back to the button that opened it when it closes. After clearing,
+  // the message field is the better place, so move there once that has happened.
+  useEffect(() => {
+    if (!confirmOpen && refocusAfterClose.current) {
+      refocusAfterClose.current = false;
+      inputRef.current?.focus();
+    }
+  }, [confirmOpen]);
+
+  const ask = (text: string) => {
+    stickToBottom.current = true;
+    if (send(text)) setDraft('');
+    inputRef.current?.focus();
+  };
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    // Enter while a reply is arriving does nothing; Stop is the button for that.
+    if (!isStreaming) ask(draft);
+  };
+
+  const handleRegenerate = () => {
+    stickToBottom.current = true;
+    regenerate();
+    // The button that was pressed goes away, so keep the keyboard where the user is typing.
+    inputRef.current?.focus();
+  };
+
+  const handleCopy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast({ title: 'Copied to clipboard', duration: 2500 });
+    } catch {
+      toast({
+        title: 'Could not copy',
+        description: 'Your browser blocked clipboard access.',
+        tone: 'danger',
+      });
+    }
+  };
+
+  const handleClear = () => {
+    clear();
+    setConfirmOpen(false);
+    toast({ title: 'Conversation cleared', duration: 2500 });
+    refocusAfterClose.current = true;
+  };
+
+  // Said once when a reply starts and once when it ends, in a region that is always on the page.
+  const last = messages.at(-1);
+  const announcement =
+    last?.role !== 'assistant'
+      ? ''
+      : last.status === 'streaming'
+        ? 'Maru is replying.'
+        : last.status === 'stopped'
+          ? 'Reply stopped.'
+          : 'Maru replied.';
+
+  return (
+    <div className={styles.app}>
+      <header className={styles.header}>
+        <div className={styles.title}>
+          <Heading level={1} size="lg">
+            Maru Chat
+          </Heading>
+          <Text size="sm" tone="muted">
+            A demo built only with Maru UI. Replies are scripted and nothing leaves your browser.
+          </Text>
+        </div>
+        <Stack direction="horizontal" gap={2}>
+          <Popover
+            title="Settings"
+            placement="bottom"
+            content={
+              <Stack gap={4}>
+                <Switch
+                  checked={theme === 'dark'}
+                  onChange={(event) => setTheme(event.target.checked ? 'dark' : 'light')}
+                >
+                  Dark mode
+                </Switch>
+                <Field label="Reply speed">
+                  <Select value={speed} onChange={(event) => setSpeed(event.target.value as Speed)}>
+                    {(Object.keys(SPEEDS) as Speed[]).map((option) => (
+                      <option key={option} value={option}>
+                        {option.charAt(0).toUpperCase() + option.slice(1)}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </Stack>
+            }
+          >
+            <Button variant="secondary" size="sm">
+              Settings
+            </Button>
+          </Popover>
+          <Button variant="secondary" size="sm" onClick={() => setConfirmOpen(true)}>
+            Clear
+          </Button>
+        </Stack>
+      </header>
+
+      <main className={styles.main}>
+        {/* The list scrolls, so it takes focus to be scrolled with the keyboard. */}
+        <div
+          ref={logRef}
+          className={styles.log}
+          role="region"
+          aria-label="Conversation"
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll area has to be focusable, or a keyboard cannot scroll it
+          tabIndex={0}
+          onScroll={handleScroll}
+        >
+          {messages.length === 0 ? (
+            <div className={styles.empty}>
+              <Heading level={2} size="md">
+                Ask me about Maru UI
+              </Heading>
+              <Text tone="muted">Pick a question, or type your own below.</Text>
+              <Stack direction="horizontal" gap={2} wrap>
+                {SUGGESTIONS.map((suggestion) => (
+                  <Button key={suggestion} variant="secondary" onClick={() => ask(suggestion)}>
+                    {suggestion}
+                  </Button>
+                ))}
+              </Stack>
+            </div>
+          ) : (
+            <ol className={styles.list}>
+              {messages.map((message, index) => (
+                <Message
+                  key={message.id}
+                  message={message}
+                  canRegenerate={index === messages.length - 1}
+                  onCopy={handleCopy}
+                  onRegenerate={handleRegenerate}
+                />
+              ))}
+            </ol>
+          )}
+        </div>
+        <p className={styles.visuallyHidden} role="status">
+          {announcement}
+        </p>
+      </main>
+
+      <form className={styles.composer} onSubmit={handleSubmit}>
+        <Input
+          ref={inputRef}
+          className={styles.input}
+          aria-label="Message"
+          placeholder="Ask about Maru UI"
+          autoComplete="off"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+        />
+        {/* One button changes its job, so focus stays on it when a reply starts. */}
+        {isStreaming ? (
+          <Button type="button" variant="secondary" onClick={stop}>
+            Stop
+          </Button>
+        ) : (
+          <Button type="submit" disabled={draft.trim() === ''}>
+            Send
+          </Button>
+        )}
+      </form>
+
+      <Dialog
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        title="Clear the conversation?"
+        description="This removes every message on this page."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setConfirmOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="danger" onClick={handleClear}>
+              Clear
+            </Button>
+          </>
+        }
+      />
+    </div>
+  );
+}

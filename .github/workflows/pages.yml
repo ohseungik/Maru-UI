@@ -34,8 +34,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build docs
-        run: pnpm exec turbo run build --filter=@ohseungik/maru-docs
+      - name: Build docs and demo
+        run: pnpm exec turbo run build --filter=@ohseungik/maru-docs --filter=@ohseungik/maru-demo
+
+      # The demo is served under the docs site, at /Maru-UI/demo/.
+      - name: Add the demo to the site
+        run: cp -R apps/demo/dist apps/docs/storybook-static/demo
 
       - uses: actions/configure-pages@v6
 

@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@ohseungik/maru-docs"]
+  "ignore": ["@ohseungik/maru-docs", "@ohseungik/maru-demo"]
 }

@@ -1,0 +1,130 @@
+.app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 var(--maru-space-4);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--maru-space-3);
+  padding: var(--maru-space-4) 0;
+  border-bottom: 1px solid var(--maru-color-border-default);
+}
+
+.title {
+  display: grid;
+  gap: var(--maru-space-1);
+  min-width: 0;
+}
+
+.main {
+  position: relative;
+  min-height: 0;
+}
+
+.log {
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--maru-space-4) 0;
+}
+
+.log:focus-visible {
+  outline: var(--maru-focus-ring-width) solid var(--maru-color-focus-ring);
+  outline-offset: calc(-1 * var(--maru-focus-ring-width));
+}
+
+.empty {
+  display: grid;
+  gap: var(--maru-space-3);
+  justify-items: start;
+  padding: var(--maru-space-8) 0;
+}
+
+.list {
+  display: grid;
+  gap: var(--maru-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message {
+  display: grid;
+  gap: var(--maru-space-1);
+  justify-items: start;
+}
+
+.message[data-role='user'] {
+  justify-items: end;
+}
+
+.bubble {
+  display: grid;
+  gap: var(--maru-space-2);
+  min-width: 8rem;
+  max-width: min(100%, 36rem);
+  padding: var(--maru-space-3) var(--maru-space-4);
+  border: 1px solid var(--maru-color-border-default);
+  border-radius: var(--maru-radius-lg);
+  background-color: var(--maru-color-bg-subtle);
+}
+
+.message[data-role='user'] .bubble {
+  border-color: transparent;
+  background-color: var(--maru-color-action-bg);
+  color: var(--maru-color-action-fg);
+}
+
+/* Keeps the line breaks of the reply. */
+.content {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Text sets its own color; the user bubble needs the one that suits its background. */
+.message[data-role='user'] .content {
+  color: inherit;
+}
+
+.actions {
+  display: flex;
+  gap: var(--maru-space-1);
+}
+
+.composer {
+  display: flex;
+  gap: var(--maru-space-2);
+  padding: var(--maru-space-3) 0 var(--maru-space-4);
+  border-top: 1px solid var(--maru-color-border-default);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Windows High Contrast drops backgrounds, so the bubbles get an edge. */
+@media (forced-colors: active) {
+  .bubble,
+  .message[data-role='user'] .bubble {
+    border: 1px solid CanvasText;
+  }
+}
