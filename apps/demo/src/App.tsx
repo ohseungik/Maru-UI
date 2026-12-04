@@ -3,15 +3,15 @@ import {
   Dialog,
   Field,
   Heading,
-  Input,
   Popover,
   Select,
   Stack,
   Switch,
   Text,
+  Textarea,
   useToast,
 } from '@ohseungik/maru-ui';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import styles from './App.module.css';
 import { SPEEDS, useChat, type Speed } from './chat/useChat';
 import { Message } from './Message';
@@ -34,7 +34,7 @@ export function App() {
 
   const [draft, setDraft] = useState('');
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const stickToBottom = useRef(true);
   const refocusAfterClose = useRef(false);
@@ -69,6 +69,14 @@ export function App() {
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     // Enter while a reply is arriving does nothing; Stop is the button for that.
+    if (!isStreaming) ask(draft);
+  };
+
+  // Enter sends, Shift+Enter adds a line. While an IME (Korean, Japanese...) is composing, Enter
+  // confirms the text instead, so it must not send.
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
     if (!isStreaming) ask(draft);
   };
 
@@ -200,14 +208,22 @@ export function App() {
       </main>
 
       <form className={styles.composer} onSubmit={handleSubmit}>
-        <Input
+        <span id="composer-hint" className={styles.visuallyHidden}>
+          Enter sends. Shift and Enter add a new line.
+        </span>
+        <Textarea
           ref={inputRef}
           className={styles.input}
           aria-label="Message"
+          aria-describedby="composer-hint"
           placeholder="Ask about Maru UI"
           autoComplete="off"
+          rows={1}
+          autoGrow
+          maxRows={6}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={handleKeyDown}
         />
         {/* One button changes its job, so focus stays on it when a reply starts. */}
         {isStreaming ? (

@@ -1,0 +1,87 @@
+/*
+ * Component tokens (--textarea-*) map semantic tokens to this component.
+ * Sizes and the invalid state only change these variables.
+ */
+.root {
+  --textarea-border: var(--maru-color-border-strong);
+  --textarea-padding-x: var(--maru-space-3);
+  --textarea-padding-y: var(--maru-space-2);
+  --textarea-font-size: var(--maru-font-size-md);
+  --textarea-max-rows: 8;
+
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding-block: var(--textarea-padding-y);
+  padding-inline: var(--textarea-padding-x);
+  border: 1px solid var(--textarea-border);
+  border-radius: var(--maru-radius-md);
+  background: var(--maru-color-bg-default);
+  color: var(--maru-color-text-default);
+  font: inherit;
+  font-size: var(--textarea-font-size);
+  line-height: var(--maru-font-line-height-normal);
+  resize: vertical;
+  transition: border-color var(--maru-motion-duration-fast) var(--maru-motion-easing-standard);
+}
+
+/* ---- auto-grow: a progressive enhancement; without field-sizing it stays at `rows` ---- */
+
+.root[data-autogrow] {
+  resize: none;
+  field-sizing: content;
+  max-height: calc(var(--textarea-max-rows) * 1lh + 2 * var(--textarea-padding-y) + 2px);
+}
+
+/* ---- sizes ---- */
+
+.root[data-size='sm'] {
+  --textarea-padding-x: var(--maru-space-2);
+  --textarea-padding-y: var(--maru-space-1);
+  --textarea-font-size: var(--maru-font-size-sm);
+}
+
+.root[data-size='lg'] {
+  --textarea-padding-x: var(--maru-space-4);
+  --textarea-padding-y: var(--maru-space-3);
+  --textarea-font-size: var(--maru-font-size-lg);
+}
+
+/* ---- states ---- */
+
+.root::placeholder {
+  color: var(--maru-color-text-muted);
+}
+
+.root:not(:disabled):hover {
+  --textarea-border: var(--maru-color-text-default);
+}
+
+/* Listed after :hover and with the same specificity, so invalid wins over hover. */
+.root[data-invalid],
+.root[data-invalid]:not(:disabled):hover {
+  --textarea-border: var(--maru-color-text-danger);
+}
+
+.root:focus-visible {
+  outline: var(--maru-focus-ring-width) solid var(--maru-color-focus-ring);
+  outline-offset: var(--maru-focus-ring-offset);
+}
+
+.root:disabled {
+  background: var(--maru-color-bg-subtle);
+  opacity: 0.5;
+  cursor: not-allowed;
+  resize: none;
+}
+
+/* Windows High Contrast: keep a system-colored edge. */
+@media (forced-colors: active) {
+  .root {
+    border-color: FieldText;
+  }
+
+  .root:disabled {
+    border-color: GrayText;
+  }
+}

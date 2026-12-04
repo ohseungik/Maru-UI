@@ -100,6 +100,7 @@
 
 .composer {
   display: flex;
+  align-items: flex-end;
   gap: var(--maru-space-2);
   padding: var(--maru-space-3) 0 var(--maru-space-4);
   border-top: 1px solid var(--maru-color-border-default);

@@ -23,6 +23,7 @@ import {
   TableRow,
   Tabs,
   Text,
+  Textarea,
   ToastProvider,
   Tooltip,
 } from './index';
@@ -61,6 +62,21 @@ describe('server rendering', () => {
       expect(html).toContain(`id="${id}"`);
     }
     expect(html).toContain('aria-invalid="true"');
+  });
+
+  it('gives a Field the same ids in label and textarea', () => {
+    const html = renderToString(
+      <Field label="Bio" error="Too short">
+        <Textarea />
+      </Field>,
+    );
+
+    const labelFor = /<label for="([^"]+)"/.exec(html)?.[1];
+    const id = /<textarea[^>]* id="([^"]+)"/.exec(html)?.[1];
+    expect(labelFor).toBeTruthy();
+    expect(id).toBe(labelFor);
+    expect(html).toContain('aria-invalid="true"');
+    expect(html).toContain('rows="3"');
   });
 
   it('renders Checkbox and Switch with their native state', () => {

@@ -20,6 +20,7 @@ const interactive = new Set([
   'Switch',
   'Table',
   'Tabs',
+  'Textarea',
   'Toast',
   'Tooltip',
 ]);

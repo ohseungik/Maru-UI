@@ -56,6 +56,8 @@ export type {
 
 export { Text } from './components/Text';
 export type { TextElement, TextProps, TextSize, TextTone, TextWeight } from './components/Text';
+export { Textarea } from './components/Textarea';
+export type { TextareaProps, TextareaSize } from './components/Textarea';
 
 export { ToastProvider, useToast } from './components/Toast';
 export type {

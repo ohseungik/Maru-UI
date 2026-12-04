@@ -1,6 +1,6 @@
 # Maru Chat (demo)
 
-A single chat screen built only with Maru UI, to see the components used together: `Heading`, `Text`, `Button`, `Input`, `Select`, `Switch`, `Skeleton`, `Popover`, `Dialog` and `Toast`.
+A single chat screen built only with Maru UI, to see the components used together: `Heading`, `Text`, `Button`, `Textarea`, `Select`, `Switch`, `Skeleton`, `Popover`, `Dialog` and `Toast`.
 
 There is no model behind it. Replies are scripted and streamed word by word, so it needs no key and sends nothing anywhere.
 
