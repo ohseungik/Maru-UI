@@ -1,5 +1,15 @@
 # @ohseungik/maru-ui
 
+## 1.0.0
+
+### Minor Changes
+
+- 4fc6467: Add `Textarea`: a native multi-line field that follows `Field` (label, description, error, required, disabled), with `size`, `invalid`, and an opt-in `autoGrow` / `maxRows`.
+
+### Patch Changes
+
+- @ohseungik/maru-tokens@1.0.0
+
 ## 0.1.2
 
 ### Patch Changes
