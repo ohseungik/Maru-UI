@@ -100,6 +100,7 @@ Scale: --maru-space-4, --maru-radius-md, --maru-font-size-md, --maru-motion-dura
 | Textarea       |  ✅  |      ✅       |     ✅      | `autoGrow`, Field 연동      |
 | Checkbox       |  ✅  |      ✅       |     ✅      | 직접 구현                   |
 | Switch         |  ✅  |      ✅       |     ✅      | 직접 구현                   |
+| Radio          |  ✅  |      ✅       |     ✅      | fieldset + 네이티브 radio   |
 | Tabs           |  ✅  |      ✅       |     ✅      | 직접 구현 (roving tabindex) |
 | Dialog         |  ✅  |      ✅       |     ✅      | 네이티브 `<dialog>` 기반    |
 | Select         |  ✅  |      ✅       |     ✅      | 네이티브 `<select>` 기반    |
@@ -189,6 +190,7 @@ pnpm changeset    # 변경사항 기록 (릴리스용)
 - [x] Select
 - [x] Tooltip
 - [x] Textarea
+- [x] Radio/RadioGroup
 - [x] 컴포넌트별 키보드·axe 테스트 (`pnpm check:tests`로 누락 방지)
 - [x] 다크모드 토글 스토리 보강 (System/Light/Dark, 라이트·다크 나란히 보기)
 

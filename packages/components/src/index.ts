@@ -20,6 +20,8 @@ export type { InputProps, InputSize } from './components/Input';
 export { Popover } from './components/Popover';
 export type { PopoverPlacement, PopoverProps } from './components/Popover';
 
+export { Radio, RadioGroup } from './components/Radio';
+export type { RadioGroupProps, RadioProps, RadioSize } from './components/Radio';
 export { Select } from './components/Select';
 export type { SelectProps, SelectSize } from './components/Select';
 

@@ -8,6 +8,8 @@ import {
   Heading,
   Input,
   Popover,
+  Radio,
+  RadioGroup,
   Select,
   Skeleton,
   Stack,
@@ -77,6 +79,25 @@ describe('server rendering', () => {
     expect(id).toBe(labelFor);
     expect(html).toContain('aria-invalid="true"');
     expect(html).toContain('rows="3"');
+  });
+
+  it('renders a RadioGroup as a named group with one shared name', () => {
+    const html = renderToString(
+      <RadioGroup label="Plan" defaultValue="pro" error="Pick one">
+        <Radio value="free">Free</Radio>
+        <Radio value="pro">Pro</Radio>
+      </RadioGroup>,
+    );
+
+    expect(html).toContain('<fieldset');
+    expect(html).toContain('role="radiogroup"');
+    expect(html).toContain('<legend');
+    const names = [...html.matchAll(/<input[^>]* name="([^"]+)"/g)].map((m) => m[1]);
+    expect(names).toHaveLength(2);
+    expect(names[0]).toBe(names[1]);
+    expect(html).toContain('checked=""');
+    const describedBy = /aria-describedby="([^"]+)"/.exec(html)?.[1] ?? '';
+    expect(html).toContain(`id="${describedBy}"`);
   });
 
   it('renders Checkbox and Switch with their native state', () => {

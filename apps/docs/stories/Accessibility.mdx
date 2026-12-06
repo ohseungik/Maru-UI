@@ -18,6 +18,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 - **Button**: Enter와 Space로 실행합니다. `loading` 중에는 비활성화되어 두 번 실행되지 않고, `aria-busy`가 켜집니다.
 - **Checkbox**: Space로 토글합니다. 일부만 선택된 상태(`indeterminate`)를 표현할 수 있습니다.
+- **RadioGroup**: `<fieldset>`와 `<legend>`로 묶여 그룹 이름이 한 번만 읽힙니다. Tab은 그룹에 한 번만 멈추고, 방향키로 이동하며 선택합니다. 비활성 항목은 건너뜁니다.
 - **Switch**: `role="switch"`를 가진 체크박스라서 Space로 토글하고 폼에서도 동작합니다.
 - **Select**: 네이티브 `<select>`이므로 브라우저와 운영체제의 기본 조작(방향키, 글자 입력 이동)을 그대로 따릅니다. 모바일에서는 기기의 선택 UI가 열립니다.
 - **Tabs**: Tab 키는 선택된 탭 하나에만 멈춥니다(roving tabindex). 방향키로 탭 사이를 이동하고, Home과 End로 처음과 끝으로 갑니다. 세로 방향이면 위아래 방향키, 오른쪽에서 왼쪽으로 읽는 언어(RTL)에서는 좌우가 뒤집힙니다. 기본은 이동하면 바로 선택되는 자동 활성화이고, Enter나 Space로 선택하는 수동 활성화도 고를 수 있습니다.

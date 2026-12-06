@@ -16,6 +16,7 @@ const interactive = new Set([
   'Dialog',
   'Input',
   'Popover',
+  'Radio',
   'Select',
   'Switch',
   'Table',
