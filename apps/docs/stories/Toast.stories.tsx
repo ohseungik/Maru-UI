@@ -79,7 +79,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Short messages about something that just happened, drawn in a corner of the screen. Wrap the app in one `ToastProvider` and raise toasts with `useToast().toast(...)`. A neutral toast is announced politely; a `danger` toast is announced right away (`role="alert"`). Toasts close by themselves after `duration`, pause while the pointer or focus is on them, and close with Esc or their close button. A toast with an `action` stays until dismissed, because there has to be time to use it. Never put the only copy of important information in a toast: it goes away.',
+          'Short messages about something that just happened, drawn in a corner of the screen. Wrap the app in one `ToastProvider` and raise toasts with `useToast().toast(...)`. The `neutral`, `success` and `info` tones are announced politely (`role="status"`); `danger` is announced right away (`role="alert"`). Every tone but `neutral` has an icon, so color is never the only cue. Toasts close by themselves after `duration`, pause while the pointer or focus is on them, and close with Esc or their close button. A toast with an `action` stays until dismissed, because there has to be time to use it. Never put the only copy of important information in a toast: it goes away.',
       },
     },
   },
@@ -97,6 +97,15 @@ export const Variants: Story = {
       {...args}
       buttons={[
         { label: 'Neutral', options: { title: 'Profile updated' } },
+        { label: 'Success', options: { title: 'Changes saved', tone: 'success' } },
+        {
+          label: 'Info',
+          options: {
+            title: 'New version available',
+            description: 'Reload to update.',
+            tone: 'info',
+          },
+        },
         {
           label: 'With description',
           options: { title: 'Invite sent', description: 'ada@example.com will get an email.' },

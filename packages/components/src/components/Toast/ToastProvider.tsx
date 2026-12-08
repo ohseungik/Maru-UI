@@ -13,7 +13,7 @@ import {
 import { cx } from '../../utils/cx';
 import styles from './Toast.module.css';
 
-export type ToastTone = 'neutral' | 'danger';
+export type ToastTone = 'neutral' | 'success' | 'info' | 'danger';
 export type ToastPlacement = 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
 
 export interface ToastAction {
@@ -26,8 +26,9 @@ export interface ToastOptions {
   title: ReactNode;
   description?: ReactNode;
   /**
-   * `danger` is for errors: it is announced right away (`role="alert"`), where `neutral` waits for
-   * a pause in what the screen reader is saying (`role="status"`).
+   * `danger` is for errors: it is announced right away (`role="alert"`). The others wait for a
+   * pause in what the screen reader is saying (`role="status"`). `success` and `info` add an icon
+   * and a colored edge, so a toast is not told apart by color alone.
    */
   tone?: ToastTone;
   /**
@@ -79,6 +80,13 @@ export function useToast(): ToastApi {
   return api;
 }
 
+const ICONS: Record<ToastTone, string | null> = {
+  neutral: null,
+  success: '✓',
+  info: 'i',
+  danger: '!',
+};
+
 interface ToastItemProps {
   item: ToastItemData;
   paused: boolean;
@@ -105,10 +113,10 @@ function ToastItem({ item, paused, closeLabel, onDismiss }: ToastItemProps) {
 
   return (
     <div className={styles.toast} data-tone={item.tone} data-toast-id={id}>
-      {item.tone === 'danger' ? (
-        // A second cue besides color, for people who cannot tell the red from the grey.
+      {ICONS[item.tone] ? (
+        // A second cue besides color, for people who cannot tell the colors apart.
         <span className={styles.icon} aria-hidden="true">
-          !
+          {ICONS[item.tone]}
         </span>
       ) : null}
       <div className={styles.content}>
@@ -159,6 +167,9 @@ export function ToastProvider({
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const counter = useRef(0);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  // Where focus was before it moved into the toasts, so closing a toast can give it back.
+  const returnFocus = useRef<HTMLElement | null>(null);
   const defaults = useRef({ duration, limit });
 
   useEffect(() => {
@@ -166,6 +177,16 @@ export function ToastProvider({
   });
 
   const dismiss = useCallback((id?: string) => {
+    // A toast that has focus takes it with it when it goes. Hand focus back to where it came
+    // from, or the keyboard user is dropped at the top of the page.
+    const viewport = viewportRef.current;
+    const active = document.activeElement;
+    if (viewport && active && viewport.contains(active)) {
+      const target =
+        id === undefined ? viewport : viewport.querySelector(`[data-toast-id="${id}"]`);
+      const back = returnFocus.current;
+      if (target?.contains(active) && back?.isConnected) back.focus();
+    }
     setItems((current) => (id === undefined ? [] : current.filter((item) => item.id !== id)));
   }, []);
 
@@ -197,14 +218,23 @@ export function ToastProvider({
     }
   };
 
+  const handleFocus = (event: FocusEvent<HTMLElement>) => {
+    const from = event.relatedTarget;
+    if (from instanceof HTMLElement && !event.currentTarget.contains(from)) {
+      returnFocus.current = from;
+    }
+    setFocused(true);
+  };
+
   const handleBlur = (event: FocusEvent<HTMLElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
   };
 
   const paused = hovered || focused;
-  const renderGroup = (tone: ToastTone) =>
+  // Errors go in the alert region; every other tone waits its turn in the status region.
+  const renderGroup = (urgent: boolean) =>
     items
-      .filter((item) => item.tone === tone)
+      .filter((item) => (item.tone === 'danger') === urgent)
       .map((item) => (
         <ToastItem
           key={item.id}
@@ -220,19 +250,20 @@ export function ToastProvider({
       {children}
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- the handlers only pause the timers and let Esc close the focused toast; the controls inside are real buttons */}
       <div
+        ref={viewportRef}
         className={cx(styles.viewport, className)}
         data-placement={placement}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
+        onFocus={handleFocus}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
       >
         <div role="status" className={styles.group}>
-          {renderGroup('neutral')}
+          {renderGroup(false)}
         </div>
         <div role="alert" className={styles.group}>
-          {renderGroup('danger')}
+          {renderGroup(true)}
         </div>
       </div>
     </ToastContext.Provider>

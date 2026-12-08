@@ -61,6 +61,57 @@ describe('Toast', () => {
     expect(within(alert).getByText('Try again.')).toBeInTheDocument();
   });
 
+  it('announces success and info politely, with an icon besides the color', () => {
+    const { toast } = setup({ duration: 0 });
+
+    toast({ title: 'Saved', tone: 'success' });
+    toast({ title: 'New version available', tone: 'info' });
+
+    const status = screen.getByRole('status');
+    expect(within(status).getByText('Saved')).toBeInTheDocument();
+    expect(within(status).getByText('New version available')).toBeInTheDocument();
+    expect(within(screen.getByRole('alert')).queryByText('Saved')).not.toBeInTheDocument();
+
+    const tones = [...status.querySelectorAll('[data-tone]')].map((node) =>
+      node.getAttribute('data-tone'),
+    );
+    expect(tones).toEqual(['success', 'info']);
+    expect(status.querySelectorAll('[aria-hidden="true"]')).toHaveLength(4);
+  });
+
+  it('gives a neutral toast no icon', () => {
+    const { toast } = setup({ duration: 0 });
+    toast({ title: 'Saved' });
+
+    expect(screen.getByRole('status').querySelectorAll('[aria-hidden="true"]')).toHaveLength(1);
+  });
+
+  it('gives focus back to where it came from when the focused toast closes', async () => {
+    const user = userEvent.setup();
+    const { toast } = setup({ duration: 0 });
+    toast({ title: 'Saved', tone: 'success' });
+
+    await user.click(screen.getByRole('button', { name: 'Page' }));
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Dismiss' })).toHaveFocus();
+
+    await user.keyboard('{Escape}');
+
+    expect(screen.queryByText('Saved')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Page' })).toHaveFocus();
+  });
+
+  it('does not move focus when a toast without focus closes', async () => {
+    const user = userEvent.setup();
+    const { toast, dismiss } = setup({ duration: 0 });
+    const id = toast({ title: 'Saved' });
+
+    await user.click(screen.getByRole('button', { name: 'Page' }));
+    dismiss(id);
+
+    expect(screen.getByRole('button', { name: 'Page' })).toHaveFocus();
+  });
+
   it('returns an id for every toast', () => {
     const { toast } = setup({ duration: 0 });
 

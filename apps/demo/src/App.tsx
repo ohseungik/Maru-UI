@@ -90,7 +90,7 @@ export function App() {
   const handleCopy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      toast({ title: 'Copied to clipboard', duration: 2500 });
+      toast({ title: 'Copied to clipboard', tone: 'success', duration: 2500 });
     } catch {
       toast({
         title: 'Could not copy',
