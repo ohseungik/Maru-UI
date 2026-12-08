@@ -1,0 +1,54 @@
+/*
+ * Component tokens (--badge-*) map semantic tokens to this component.
+ * Tones only change --badge-accent; text uses the tone's text color on a subtle background,
+ * the same pairs the token tests check for AA contrast.
+ */
+.root {
+  --badge-accent: var(--maru-color-text-default);
+  --badge-padding-x: var(--maru-space-2);
+  --badge-font-size: var(--maru-font-size-sm);
+
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-block: 0.125rem;
+  padding-inline: var(--badge-padding-x);
+  border: 1px solid var(--badge-accent);
+  border-radius: var(--maru-radius-full);
+  background-color: var(--maru-color-bg-subtle);
+  color: var(--badge-accent);
+  font-family: var(--maru-font-family-sans);
+  font-size: var(--badge-font-size);
+  font-weight: var(--maru-font-weight-medium);
+  line-height: var(--maru-font-line-height-tight);
+  white-space: nowrap;
+}
+
+.root[data-size='sm'] {
+  --badge-padding-x: var(--maru-space-1);
+  --badge-font-size: var(--maru-font-size-xs);
+}
+
+.root[data-tone='neutral'] {
+  --badge-accent: var(--maru-color-text-muted);
+}
+
+.root[data-tone='info'] {
+  --badge-accent: var(--maru-color-text-info);
+}
+
+.root[data-tone='success'] {
+  --badge-accent: var(--maru-color-text-success);
+}
+
+.root[data-tone='danger'] {
+  --badge-accent: var(--maru-color-text-danger);
+}
+
+/* Windows High Contrast: system colors keep the text and edge readable. */
+@media (forced-colors: active) {
+  .root {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}

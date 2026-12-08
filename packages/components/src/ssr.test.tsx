@@ -1,6 +1,8 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import {
+  Alert,
+  Badge,
   Button,
   Checkbox,
   Dialog,
@@ -98,6 +100,23 @@ describe('server rendering', () => {
     expect(html).toContain('checked=""');
     const describedBy = /aria-describedby="([^"]+)"/.exec(html)?.[1] ?? '';
     expect(html).toContain(`id="${describedBy}"`);
+  });
+
+  it('renders Badge and Alert on the server with their tone and role', () => {
+    const badge = renderToString(<Badge tone="success">Paid</Badge>);
+    expect(badge).toContain('data-tone="success"');
+    expect(badge).toContain('Paid');
+
+    const live = renderToString(
+      <Alert live tone="danger" title="Could not save" onDismiss={() => undefined}>
+        Try again.
+      </Alert>,
+    );
+    expect(live).toContain('role="alert"');
+    expect(live).toContain('aria-label="Dismiss"');
+
+    const plain = renderToString(<Alert tone="info">Note</Alert>);
+    expect(plain).not.toContain('role=');
   });
 
   it('renders Checkbox and Switch with their native state', () => {

@@ -11,6 +11,7 @@ const storiesDir = join(root, 'apps/docs/stories');
 
 // Components people operate (focus, keys). The rest are static and need no keyboard test.
 const interactive = new Set([
+  'Alert',
   'Button',
   'Checkbox',
   'Dialog',

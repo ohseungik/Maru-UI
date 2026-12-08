@@ -1,0 +1,93 @@
+/*
+ * Component tokens (--alert-*) map semantic tokens to this component.
+ * Tones only change --alert-accent, which colors the edge and the icon.
+ */
+.root {
+  --alert-accent: var(--maru-color-border-strong);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--maru-space-3);
+  box-sizing: border-box;
+  padding: var(--maru-space-3) var(--maru-space-4);
+  border: 1px solid var(--alert-accent);
+  border-inline-start-width: 4px;
+  border-radius: var(--maru-radius-md);
+  background-color: var(--maru-color-bg-subtle);
+  color: var(--maru-color-text-default);
+  font-family: var(--maru-font-family-sans);
+  font-size: var(--maru-font-size-sm);
+  line-height: var(--maru-font-line-height-normal);
+}
+
+.root[data-tone='info'] {
+  --alert-accent: var(--maru-color-text-info);
+}
+
+.root[data-tone='success'] {
+  --alert-accent: var(--maru-color-text-success);
+}
+
+.root[data-tone='danger'] {
+  --alert-accent: var(--maru-color-text-danger);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--maru-radius-full);
+  background-color: var(--alert-accent);
+  color: var(--maru-color-bg-default);
+  font-size: var(--maru-font-size-xs);
+  font-weight: var(--maru-font-weight-bold);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--maru-font-weight-semibold);
+}
+
+.title + .body {
+  margin-block-start: var(--maru-space-1);
+}
+
+.close {
+  flex: none;
+  padding: var(--maru-space-1) var(--maru-space-2);
+  border: 0;
+  border-radius: var(--maru-radius-sm);
+  background: none;
+  color: var(--maru-color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.close:hover {
+  background-color: var(--maru-color-bg-muted);
+}
+
+.close:focus-visible {
+  outline: var(--maru-focus-ring-width) solid var(--maru-color-focus-ring);
+  outline-offset: var(--maru-focus-ring-offset);
+}
+
+/* Windows High Contrast: backgrounds are dropped, so keep the edge and the icon visible. */
+@media (forced-colors: active) {
+  .root {
+    border-color: CanvasText;
+  }
+
+  .icon {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+    color: Canvas;
+  }
+}

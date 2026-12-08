@@ -1,4 +1,8 @@
 // Public API. Everything exported here is covered by semver.
+export { Alert } from './components/Alert';
+export type { AlertProps, AlertTone } from './components/Alert';
+export { Badge } from './components/Badge';
+export type { BadgeProps, BadgeSize, BadgeTone } from './components/Badge';
 export { Button } from './components/Button';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button';
 
