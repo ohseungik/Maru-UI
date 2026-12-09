@@ -1,5 +1,11 @@
 # @ohseungik/maru-tokens
 
+## 0.2.0
+
+### Minor Changes
+
+- 3228a25: Add `success` and `info` tones to `Toast`, with new `text.success` and `text.info` tokens (contrast-checked in both themes). Every tone but `neutral` shows an icon besides its color. Closing a toast that has focus now gives focus back to where it came from.
+
 ## 0.1.2
 
 ## 0.1.1
