@@ -1,5 +1,19 @@
 # @ohseungik/maru-ui
 
+## 0.2.0
+
+### Minor Changes
+
+- 82b1f9c: Add `Badge` (a short status label) and `Alert` (an inline message). Both have `neutral`, `info`, `success` and `danger` tones that reuse the existing text tokens. `Alert` is plain content unless `live` is set, then it announces itself (`role="alert"` for errors, `role="status"` otherwise), and it can be dismissed with `onDismiss`.
+- 3c72dd5: Add `Radio` and `RadioGroup`: native radio buttons in a `<fieldset>` with a `<legend>`, with a shared `name`, controlled or uncontrolled `value`, `orientation`, `size`, `required`, `disabled`, and a description and error that are read with the group.
+- 4fc6467: Add `Textarea`: a native multi-line field that follows `Field` (label, description, error, required, disabled), with `size`, `invalid`, and an opt-in `autoGrow` / `maxRows`.
+- 3228a25: Add `success` and `info` tones to `Toast`, with new `text.success` and `text.info` tokens (contrast-checked in both themes). Every tone but `neutral` shows an icon besides its color. Closing a toast that has focus now gives focus back to where it came from.
+
+### Patch Changes
+
+- Updated dependencies [3228a25]
+  - @ohseungik/maru-tokens@0.2.0
+
 ## 0.1.2
 
 ### Patch Changes
