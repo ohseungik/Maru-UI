@@ -5,6 +5,7 @@ import {
   Badge,
   Button,
   Checkbox,
+  Combobox,
   Dialog,
   Field,
   Heading,
@@ -56,7 +57,7 @@ describe('server rendering', () => {
       </Field>,
     );
 
-    const labelFor = /<label for="([^"]+)"/.exec(html)?.[1];
+    const labelFor = /<label[^>]* for="([^"]+)"/.exec(html)?.[1];
     const inputId = /<input[^>]* id="([^"]+)"/.exec(html)?.[1];
     expect(labelFor).toBeTruthy();
     expect(inputId).toBe(labelFor);
@@ -75,7 +76,7 @@ describe('server rendering', () => {
       </Field>,
     );
 
-    const labelFor = /<label for="([^"]+)"/.exec(html)?.[1];
+    const labelFor = /<label[^>]* for="([^"]+)"/.exec(html)?.[1];
     const id = /<textarea[^>]* id="([^"]+)"/.exec(html)?.[1];
     expect(labelFor).toBeTruthy();
     expect(id).toBe(labelFor);
@@ -117,6 +118,23 @@ describe('server rendering', () => {
 
     const plain = renderToString(<Alert tone="info">Note</Alert>);
     expect(plain).not.toContain('role=');
+  });
+
+  it('renders a closed Combobox with the right roles and ids', () => {
+    const html = renderToString(
+      <Field label="City" error="Pick one">
+        <Combobox options={[{ value: 'a', label: 'Alpha' }]} defaultValue="a" name="city" />
+      </Field>,
+    );
+
+    expect(html).toContain('role="combobox"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-invalid="true"');
+    expect(html).toContain('value="Alpha"');
+    expect(html).toContain('name="city"');
+    expect(html).not.toContain('aria-controls');
+    const labelFor = /<label[^>]* for="([^"]+)"/.exec(html)?.[1];
+    expect(html).toContain(`id="${labelFor}"`);
   });
 
   it('renders Checkbox and Switch with their native state', () => {

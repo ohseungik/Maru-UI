@@ -1,0 +1,196 @@
+/*
+ * Component tokens (--combobox-*) map semantic tokens to this component.
+ * Sizes and the invalid state only change these variables.
+ */
+.root {
+  --combobox-border: var(--maru-color-border-strong);
+  --combobox-height: 2.5rem;
+  --combobox-padding-x: var(--maru-space-3);
+  --combobox-font-size: var(--maru-font-size-md);
+
+  position: relative;
+  width: 100%;
+  font-family: var(--maru-font-family-sans);
+}
+
+.root[data-size='sm'] {
+  --combobox-height: 2rem;
+  --combobox-padding-x: var(--maru-space-2);
+  --combobox-font-size: var(--maru-font-size-sm);
+}
+
+.root[data-size='lg'] {
+  --combobox-height: 3rem;
+  --combobox-padding-x: var(--maru-space-4);
+  --combobox-font-size: var(--maru-font-size-lg);
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--combobox-height);
+  padding-block: 0;
+  /* Room on the end for the chevron. */
+  padding-inline: var(--combobox-padding-x) calc(var(--combobox-padding-x) + 1.5rem);
+  border: 1px solid var(--combobox-border);
+  border-radius: var(--maru-radius-md);
+  background: var(--maru-color-bg-default);
+  color: var(--maru-color-text-default);
+  font: inherit;
+  font-size: var(--combobox-font-size);
+  line-height: var(--maru-font-line-height-tight);
+  text-overflow: ellipsis;
+  transition: border-color var(--maru-motion-duration-fast) var(--maru-motion-easing-standard);
+}
+
+.input::placeholder {
+  color: var(--maru-color-text-muted);
+}
+
+.input:not(:disabled):hover {
+  --combobox-border: var(--maru-color-text-default);
+}
+
+/* Listed after :hover and with the same specificity, so invalid wins over hover. */
+.input[data-invalid],
+.input[data-invalid]:not(:disabled):hover {
+  --combobox-border: var(--maru-color-text-danger);
+}
+
+.input:focus-visible {
+  outline: var(--maru-focus-ring-width) solid var(--maru-color-focus-ring);
+  outline-offset: var(--maru-focus-ring-offset);
+}
+
+.input:disabled {
+  background: var(--maru-color-bg-subtle);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* A decorative arrow drawn with borders; it ignores the pointer so the input gets the click. */
+.chevron {
+  position: absolute;
+  inset-block-start: calc(var(--combobox-height) / 2);
+  inset-inline-end: var(--combobox-padding-x);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-inline-end: 2px solid var(--maru-color-text-muted);
+  border-block-end: 2px solid var(--maru-color-text-muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.root[data-disabled] .chevron {
+  opacity: 0.5;
+}
+
+/* ---- popup ---- */
+
+/* A manual popover is put in the top layer by the browser; the UA stylesheet's border, padding,
+   inset and margin are reset here. Position (left/top/width) is set from script. */
+.popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  display: none;
+  padding: var(--maru-space-1);
+  border: 1px solid var(--maru-color-border-default);
+  border-radius: var(--maru-radius-md);
+  background: var(--maru-color-bg-default);
+  box-shadow: var(--maru-shadow-lg);
+  color: var(--maru-color-text-default);
+  font-size: var(--combobox-font-size, var(--maru-font-size-md));
+  overflow: visible;
+}
+
+.popup[data-open] {
+  display: block;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  max-height: min(16rem, 40dvh);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  /* Positions the options for the scroll-into-view math. */
+  position: relative;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--maru-space-2);
+  padding: var(--maru-space-2) var(--maru-space-3);
+  border-radius: var(--maru-radius-sm);
+  cursor: pointer;
+  line-height: var(--maru-font-line-height-tight);
+  user-select: none;
+}
+
+.option[data-active] {
+  background: var(--maru-color-bg-muted);
+}
+
+.option[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* A check mark on the chosen option, so the choice is not shown by color alone. */
+.check {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.option[aria-selected='true'] .check {
+  width: 0.35rem;
+  height: 0.7rem;
+  margin-inline: 0.2rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.empty {
+  padding: var(--maru-space-2) var(--maru-space-3);
+  color: var(--maru-color-text-muted);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Windows High Contrast: system colors keep the edge, the highlight and the check visible. */
+@media (forced-colors: active) {
+  .input {
+    border-color: FieldText;
+  }
+
+  .input:disabled {
+    border-color: GrayText;
+  }
+
+  .popup {
+    border-color: CanvasText;
+  }
+
+  .option[data-active] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

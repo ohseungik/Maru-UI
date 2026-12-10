@@ -42,7 +42,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
       className={cx(styles.root, className)}
       data-invalid={hasError ? '' : undefined}
     >
-      <label htmlFor={controlId} className={styles.label}>
+      <label id={`${controlId}-label`} htmlFor={controlId} className={styles.label}>
         {label}
         {required ? (
           <span aria-hidden="true" className={styles.required}>

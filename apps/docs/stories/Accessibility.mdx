@@ -39,6 +39,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 - **Skeleton**은 장식이라 `aria-hidden`으로 스크린리더에서 숨깁니다. 로딩 중이라는 사실은 감싸는 영역에 `aria-busy`를 주고, 시각적으로만 숨긴 `role="status"` 문구("Loading profile")로 알려 주세요.
 - **Table**은 네이티브 `<table>`이고 `caption`(없으면 `aria-label`)이 이름입니다. 제목 셀은 `TableHeader`로 만들어 `scope`가 붙고, 정렬 상태는 `aria-sort`로 전달합니다. 정렬 화살표는 장식이라 숨기고 상태는 `aria-sort`가 알립니다.
 - **Alert**는 기본적으로 그냥 페이지 내용이고, `live`를 켜야 읽어 줍니다. 오류는 `role="alert"`, 나머지는 `role="status"`입니다. 읽어 주는 영역은 페이지가 로드된 뒤에 나타난 내용만 읽으므로, 나타났다 사라지는 메시지는 Alert를 계속 두고 내용만 채우세요. **Badge**는 읽어 주지 않는 인라인 글자라서, 의미는 색이 아니라 글자("실패")가 전달합니다.
+- **Combobox**는 ARIA 1.2 콤보박스 패턴을 따릅니다. 포커스는 입력창에 그대로 있고, 강조된 옵션은 `aria-activedescendant`로 알려 줍니다. 목록이 바뀌면 "3 results available"/"No results"를 정중하게(`role="status"`) 읽어 줍니다. 목록이 열려 있을 때 Esc는 목록만 닫고, 열려 있지 않을 때의 Esc는 바깥(예: Dialog)으로 전달됩니다. 단독으로 쓸 때는 목록 이름을 위해 `aria-label`이나 `aria-labelledby`가 필요합니다.
 - **Toast**는 알림 영역이 처음부터 페이지에 있고(비어 있는 `role="status"`, `role="alert"`), 토스트가 그 안에 추가될 때 읽힙니다. 영역을 토스트와 함께 만들면 스크린리더가 읽지 않습니다. `neutral`·`success`·`info`는 읽던 말이 끝난 뒤에, 오류(`tone="danger"`)는 바로 읽습니다. 색만으로 구분하지 않도록 `success`(✓), `info`(i), `danger`(!)에는 아이콘이 붙습니다. 포커스가 있던 토스트를 닫으면 포커스는 토스트로 오기 전 위치로 돌아갑니다.
 - **Tooltip**은 트리거를 **설명**(`aria-describedby`)할 뿐 이름을 대신하지 않습니다. 아이콘만 있는 버튼에는 `aria-label`이 따로 필요합니다. 툴팁 위로 마우스를 옮겨도 사라지지 않고, Esc로 닫을 수 있습니다. (WCAG 1.4.13)
 

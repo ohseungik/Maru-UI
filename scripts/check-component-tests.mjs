@@ -14,6 +14,7 @@ const interactive = new Set([
   'Alert',
   'Button',
   'Checkbox',
+  'Combobox',
   'Dialog',
   'Input',
   'Popover',

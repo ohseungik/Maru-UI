@@ -9,6 +9,8 @@ export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button
 export { Checkbox } from './components/Checkbox';
 export type { CheckboxProps, CheckboxSize } from './components/Checkbox';
 
+export { Combobox } from './components/Combobox';
+export type { ComboboxOption, ComboboxProps, ComboboxSize } from './components/Combobox';
 export { Dialog } from './components/Dialog';
 export type { DialogProps, DialogSize } from './components/Dialog';
 
