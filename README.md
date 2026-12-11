@@ -45,8 +45,6 @@
 
 ## 빠른 시작
 
-> ⚠️ 첫 릴리스(`0.1.0`) 전까지는 아래 설치 방법이 동작하지 않을 수 있습니다.
-
 ```bash
 pnpm add @ohseungik/maru-ui @ohseungik/maru-tokens
 ```
@@ -191,10 +189,6 @@ pnpm changeset    # 변경사항 기록 (릴리스용)
 - [x] Dialog
 - [x] Select
 - [x] Tooltip
-- [x] Textarea
-- [x] Radio/RadioGroup
-- [x] Badge, Alert
-- [x] Combobox
 - [x] 컴포넌트별 키보드·axe 테스트 (`pnpm check:tests`로 누락 방지)
 - [x] 다크모드 토글 스토리 보강 (System/Light/Dark, 라이트·다크 나란히 보기)
 
@@ -209,6 +203,15 @@ pnpm changeset    # 변경사항 기록 (릴리스용)
 
 - [x] Popover, Skeleton, Table (`0.1.1`)
 - [x] Toast (`0.1.2`)
+
+### 0.2.0
+
+- [x] Textarea (`autoGrow`), Radio/RadioGroup, Badge, Alert
+- [x] Toast `success`·`info` 톤과 `text.success`·`text.info` 토큰, 닫을 때 포커스 복원
+
+### 0.3.0 (다음)
+
+- [x] Combobox (병합됨, 다음 버전 PR로 발행 예정)
 
 ### 이후
 
