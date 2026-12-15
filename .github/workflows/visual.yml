@@ -15,7 +15,10 @@ concurrency:
 jobs:
   visual:
     name: Compare screenshots
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.56 has no browser build for ubuntu-latest (Ubuntu 26.04). The visual
+    # baselines are also rendered here, so the fonts must not change under them. Move this and
+    # @playwright/test together.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
