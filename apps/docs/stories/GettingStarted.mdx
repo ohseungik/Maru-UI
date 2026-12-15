@@ -135,6 +135,8 @@ import '@ohseungik/maru-tokens/css';
 import '@ohseungik/maru-ui/styles.css';
 ```
 
+저장소의 `apps/next-example`이 이 구성 그대로 Server Component에서 컴포넌트를 쓰는 예제입니다. CI가 빌드한 뒤 실제 브라우저로 서버 HTML과 하이드레이션을 검사합니다.
+
 서버 렌더링에서 쓰는 id는 `useId`로만 만들기 때문에 하이드레이션 불일치가 생기지 않습니다. 자세한 배경은 저장소의 `docs/adr/004-ssr-strategy.md`에 있습니다.
 
 ## 자주 겪는 문제

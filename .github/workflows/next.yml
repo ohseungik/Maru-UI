@@ -1,0 +1,42 @@
+name: Next.js
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: next-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Build and smoke test the Next.js example
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # pnpm version comes from "packageManager" in package.json
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Builds the tokens and the components first, then the app.
+      - name: Build the example
+        run: pnpm exec turbo run build --filter=@ohseungik/maru-next-example
+
+      - name: Install the browser
+        run: pnpm --filter @ohseungik/maru-next-example exec playwright install --with-deps chromium
+
+      - name: Smoke test
+        run: pnpm --filter @ohseungik/maru-next-example test:smoke

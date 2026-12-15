@@ -35,5 +35,6 @@ Next.js 같은 프레임워크에서는 컴포넌트가 서버에서 먼저 렌�
 ## 한계 (아직 검증하지 못한 것)
 
 - 모든 컴포넌트가 하나의 클라이언트 경계 안에 있으므로, 서버에서 쓸 수 있는 Text, Heading, Stack도 클라이언트 번들에 포함됩니다. 렌더링 결과는 서버에서 만들어지지만 JavaScript 비용은 있습니다.
-- 실제 Next.js 앱에서 hydration과 Server Component import를 확인한 적은 없습니다. 지금 검증은 `renderToString` 출력과 빌드 산출물 검사까지입니다. 데모 앱(로드맵)이 생기면 그 앱으로 확인합니다.
+- Next.js 검증은 `apps/next-example`과 `apps/next-example/scripts/smoke.mjs`가 맡습니다. 서버 HTML을 스크립트 없이 읽어 id 연결을 검사하고, 하이드레이션 뒤 id가 그대로인지, 콘솔에 오류와 경고가 없는지, Combobox·Dialog·Tooltip·Toast가 동작하는지, 라이트와 다크 배경이 다른지를 확인합니다. `.github/workflows/next.yml`이 실행합니다. 이 스크립트가 처음 쓰였을 때 Next.js로 실행해 본 것은 아니었고(그 환경에는 Next.js를 설치할 수 없었습니다), React의 `renderToString`과 `hydrateRoot`로 같은 페이지를 서버·클라이언트 렌더링해 검사 논리만 확인했습니다. Actions의 첫 통과 기록이 실제 검증입니다.
+- 이 예제는 Turbopack(Next.js 16의 기본 번들러)으로만 확인합니다. webpack 번들러와 Pages Router는 다루지 않습니다.
 - `peerDependencies`는 `react >=18`이지만, 테스트는 React 19로만 실행합니다. React 18에서의 동작은 보장하지 않습니다.

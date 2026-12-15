@@ -36,12 +36,13 @@
 
 ## 패키지 구성
 
-| 패키지                                        | 설명                                                           |
-| --------------------------------------------- | -------------------------------------------------------------- |
-| [`@ohseungik/maru-tokens`](./packages/tokens) | JSON 디자인 토큰 → CSS 변수 (light / dark) + 타입이 있는 JS 값 |
-| [`@ohseungik/maru-ui`](./packages/components) | React 컴포넌트 (ESM, 타입 포함)                                |
-| [`apps/docs`](./apps/docs)                    | Storybook 기반 문서 사이트 (GitHub Pages 배포)                 |
-| [`apps/demo`](./apps/demo)                    | 이 디자인 시스템만으로 만든 채팅 화면 데모 (Pages `/demo/`)    |
+| 패키지                                        | 설명                                                                |
+| --------------------------------------------- | ------------------------------------------------------------------- |
+| [`@ohseungik/maru-tokens`](./packages/tokens) | JSON 디자인 토큰 → CSS 변수 (light / dark) + 타입이 있는 JS 값      |
+| [`@ohseungik/maru-ui`](./packages/components) | React 컴포넌트 (ESM, 타입 포함)                                     |
+| [`apps/docs`](./apps/docs)                    | Storybook 기반 문서 사이트 (GitHub Pages 배포)                      |
+| [`apps/demo`](./apps/demo)                    | 이 디자인 시스템만으로 만든 채팅 화면 데모 (Pages `/demo/`)         |
+| [`apps/next-example`](./apps/next-example)    | Next.js App Router에서 Server Component로 쓰는 예제와 스모크 테스트 |
 
 ## 빠른 시작
 
@@ -68,7 +69,7 @@ export function App() {
 
 다크모드는 기본적으로 OS 설정을 따르고, 루트 요소의 `data-theme="light | dark"` 속성으로 고정할 수 있습니다.
 
-Next.js App Router의 Server Component에서도 import 할 수 있도록 빌드 결과물에 `"use client"`를 넣어 두었습니다. 실제 Next.js 앱에서의 검증은 아직 하지 않았습니다. (데모 앱은 Vite로 만들었습니다.)
+Next.js App Router의 Server Component에서도 import 할 수 있도록 빌드 결과물에 `"use client"`를 넣어 두었습니다. [`apps/next-example`](./apps/next-example)가 Server Component에서 import 해 서버 HTML, 하이드레이션 오류, id 일치를 검사하는 스모크 테스트를 `Next.js` 워크플로가 실행합니다. 통과 기록은 Actions에서 확인하세요.
 
 ## 토큰 구조
 

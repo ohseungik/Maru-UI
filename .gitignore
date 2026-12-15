@@ -4,6 +4,8 @@ node_modules/
 # build outputs
 dist/
 storybook-static/
+.next/
+next-env.d.ts
 *.tsbuildinfo
 
 # tooling caches

@@ -1,0 +1,20 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--maru-color-bg-default);
+  color: var(--maru-color-text-default);
+  font-family: var(--maru-font-family-sans);
+  font-size: var(--maru-font-size-md);
+  line-height: var(--maru-font-line-height-normal);
+}
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--maru-space-8) var(--maru-space-4);
+}

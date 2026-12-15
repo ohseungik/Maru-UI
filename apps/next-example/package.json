@@ -1,0 +1,27 @@
+{
+  "name": "@ohseungik/maru-next-example",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A Next.js App Router app that uses Maru UI from Server Components, and a smoke test that checks it hydrates cleanly.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@ohseungik/maru-tokens": "workspace:*",
+    "@ohseungik/maru-ui": "workspace:*",
+    "next": "^16.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.0",
+    "@types/node": "^22.20.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "~5.9.0"
+  }
+}
