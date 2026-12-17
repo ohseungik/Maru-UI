@@ -10,6 +10,8 @@ import {
   Field,
   Heading,
   Input,
+  Menu,
+  MenuItem,
   Popover,
   Radio,
   RadioGroup,
@@ -135,6 +137,19 @@ describe('server rendering', () => {
     expect(html).not.toContain('aria-controls');
     const labelFor = /<label[^>]* for="([^"]+)"/.exec(html)?.[1];
     expect(html).toContain(`id="${labelFor}"`);
+  });
+
+  it('renders a Menu as only its trigger, with the menu button attributes', () => {
+    const html = renderToString(
+      <Menu trigger={<button type="button">Actions</button>}>
+        <MenuItem>Rename</MenuItem>
+      </Menu>,
+    );
+
+    expect(html).toContain('aria-haspopup="menu"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).not.toContain('role="menu"');
+    expect(html).not.toContain('aria-controls');
   });
 
   it('renders Checkbox and Switch with their native state', () => {

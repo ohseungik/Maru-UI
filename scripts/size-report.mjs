@@ -8,7 +8,7 @@ import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 // that adds a dependency or a pile of CSS does. Raise one on purpose, in the same PR,
 // and say why in the PR description.
 const BUDGETS = [
-  { label: '@ohseungik/maru-ui · index.js', file: 'packages/components/dist/index.js', gzipKb: 12 },
+  { label: '@ohseungik/maru-ui · index.js', file: 'packages/components/dist/index.js', gzipKb: 14 },
   {
     label: '@ohseungik/maru-ui · styles.css',
     file: 'packages/components/dist/styles.css',

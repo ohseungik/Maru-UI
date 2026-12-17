@@ -23,6 +23,8 @@ export type { HeadingLevel, HeadingProps, HeadingSize, HeadingTone } from './com
 export { Input } from './components/Input';
 export type { InputProps, InputSize } from './components/Input';
 
+export { Menu, MenuItem, MenuSeparator } from './components/Menu';
+export type { MenuItemProps, MenuPlacement, MenuProps } from './components/Menu';
 export { Popover } from './components/Popover';
 export type { PopoverPlacement, PopoverProps } from './components/Popover';
 

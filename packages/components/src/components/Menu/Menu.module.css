@@ -1,0 +1,107 @@
+/*
+ * The element is a manual popover, so the browser puts it in the top layer. The UA stylesheet
+ * gives popovers a border, padding, inset and margin; they are all reset here.
+ * Position (left/top) is set from script because it depends on the trigger.
+ */
+.root {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  min-width: 10rem;
+  max-width: min(20rem, calc(100vw - 2 * var(--maru-space-2)));
+  max-height: calc(100dvh - 2 * var(--maru-space-2));
+  padding: var(--maru-space-1);
+  border: 1px solid var(--maru-color-border-default);
+  border-radius: var(--maru-radius-md);
+  background: var(--maru-color-bg-default);
+  box-shadow: var(--maru-shadow-lg);
+  color: var(--maru-color-text-default);
+  font-family: var(--maru-font-family-sans);
+  font-size: var(--maru-font-size-md);
+  line-height: var(--maru-font-line-height-tight);
+  overflow: auto;
+}
+
+.root[data-open] {
+  display: flex;
+}
+
+/* The menu is focusable only so it can handle keys; the items show the focus. */
+.root:focus {
+  outline: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--maru-space-2) var(--maru-space-3);
+  border: 0;
+  border-radius: var(--maru-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* The keyboard highlight is focus; the pointer highlights what it is over. */
+.item:focus,
+.item:hover:not([aria-disabled='true']) {
+  background: var(--maru-color-bg-muted);
+  outline: none;
+}
+
+.item:focus-visible {
+  outline: var(--maru-focus-ring-width) solid var(--maru-color-focus-ring);
+  outline-offset: calc(-1 * var(--maru-focus-ring-width));
+}
+
+.item[data-tone='danger'] {
+  color: var(--maru-color-text-danger);
+}
+
+.item[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.separator {
+  height: 1px;
+  margin: var(--maru-space-1) calc(-1 * var(--maru-space-1));
+  background: var(--maru-color-border-default);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-open] {
+    animation: menu-in 100ms var(--maru-motion-easing-standard);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
+/* Windows High Contrast: system colors for the edge and the focused item. */
+@media (forced-colors: active) {
+  .root {
+    border-color: CanvasText;
+  }
+
+  .item:focus {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .separator {
+    background: CanvasText;
+  }
+}

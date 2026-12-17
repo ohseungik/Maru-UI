@@ -21,7 +21,7 @@
 3. **최신 플랫폼 기능과 단순한 계산으로 충분한가?** → 직접 구현합니다.
    Tooltip은 Popover API(top layer)로 잘림과 z-index 문제를 없애고, 위치는 "뒤집기 + 뷰포트 안으로 밀기"만 하는 순수 함수(`computePosition`)로 해결합니다.
 4. **그 외** (충돌 감지, 가상 기준점, 목록 탐색과 타입어헤드, 중첩 레이어 관리가 필요한가?) → headless 라이브러리를 감쌉니다.
-   Popover(화살표, 스크롤 컨테이너 충돌), Combobox, Menu, DatePicker가 해당합니다.
+   Popover(화살표, 스크롤 컨테이너 충돌), Combobox, Menu, DatePicker가 해당합니다. (단, 아래 추가 기록: Popover, Combobox, Menu는 직접 구현했습니다.)
 
 감쌀 때의 규칙:
 
@@ -50,3 +50,10 @@
 - 직접 구현한 범위: 입력 중 필터링, 방향키와 Enter와 Esc, `aria-activedescendant`, 결과 수 안내, 위/아래 뒤집기, 폼 전송.
 - 하지 않은 범위: 다중 선택, 비동기 검색, 가상 스크롤, 새 값 만들기, 그룹 제목, RTL과 모바일 가상 키보드 검증. 이런 것이 필요해지면 이 문서의 4번에 따라 headless 라이브러리를 감싸는 쪽으로 옮깁니다.
 - 위치 계산은 Tooltip과 같은 한계(단점 2)를 가집니다.
+
+## 추가 기록 (2026-12-17): Menu도 직접 구현했습니다
+
+Menu도 4번의 "감싸는" 대상으로 적었지만 직접 구현했습니다. 이유는 Combobox와 같습니다. 위치는 `computePosition`과 Popover API가 풀고, 키보드 동작은 ARIA 메뉴 버튼 패턴이 정해 두었습니다. 메뉴 항목은 포커스를 직접 옮기므로(roving focus) 목록에서 가상 포커스(`aria-activedescendant`)를 쓰는 Combobox보다 구현이 단순합니다.
+
+- 직접 구현한 범위: 열기(Enter, Space, ArrowDown, ArrowUp), 방향키와 Home과 End, 타입어헤드, 비활성 항목 건너뛰기, Esc와 선택 시 트리거로 포커스 복귀, 바깥 클릭과 Tab으로 닫기, 위/아래 뒤집기.
+- 하지 않은 범위: 체크 가능한 항목(`menuitemcheckbox`, `menuitemradio`), 하위 메뉴, 제목이 있는 그룹, 오른쪽 클릭 컨텍스트 메뉴, 모바일 스크린리더 검증. 필요해지면 이 문서의 4번에 따라 headless 라이브러리를 감쌉니다.
