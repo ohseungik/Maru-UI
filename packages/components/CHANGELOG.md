@@ -1,5 +1,17 @@
 # @ohseungik/maru-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- c98853e: Add `Accordion` and `AccordionItem`: sections that open and close, built on the native `<details>` element. `type="single"` keeps one section open through the browser's own `name` grouping, and an `AccordionItem` also works alone as a disclosure.
+- 3d1bc18: Add `Combobox`: a searchable single choice that follows the ARIA 1.2 combobox pattern, with typing to narrow the list, arrow keys, Enter and Esc, a polite results announcement, `Field` integration, form submission through `name`, and a list drawn in the top layer. `Field` labels now carry an id so a list can be named after them.
+- 787d8a9: Add `Menu`, `MenuItem` and `MenuSeparator`: a list of actions that opens from a button, following the ARIA menu button pattern (arrow keys, Home and End, typing a letter, Enter or Space to choose, Esc to close and return focus), drawn in the top layer and flipping at the edge of the viewport.
+
+### Patch Changes
+
+- @ohseungik/maru-tokens@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes
