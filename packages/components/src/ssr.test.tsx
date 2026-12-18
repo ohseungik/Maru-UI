@@ -1,6 +1,8 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import {
+  Accordion,
+  AccordionItem,
   Alert,
   Badge,
   Button,
@@ -150,6 +152,22 @@ describe('server rendering', () => {
     expect(html).toContain('aria-expanded="false"');
     expect(html).not.toContain('role="menu"');
     expect(html).not.toContain('aria-controls');
+  });
+
+  it('renders an Accordion as native details, open only where asked', () => {
+    const html = renderToString(
+      <Accordion type="single">
+        <AccordionItem title="One" defaultOpen>
+          a
+        </AccordionItem>
+        <AccordionItem title="Two">b</AccordionItem>
+      </Accordion>,
+    );
+
+    expect(html.match(/<details/g)).toHaveLength(2);
+    expect(html.match(/<details[^>]* open=""/g)).toHaveLength(1);
+    expect(html.match(/<details[^>]* name="([^"]+)"/g)).toHaveLength(2);
+    expect(html).toContain('<summary');
   });
 
   it('renders Checkbox and Switch with their native state', () => {

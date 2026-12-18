@@ -1,0 +1,103 @@
+/*
+ * A native <details> per item. The group draws one outer border and a rule between items;
+ * a lone item draws its own.
+ */
+.root {
+  overflow: hidden;
+  border: 1px solid var(--maru-color-border-default);
+  border-radius: var(--maru-radius-md);
+  background-color: var(--maru-color-bg-default);
+}
+
+.item {
+  box-sizing: border-box;
+  color: var(--maru-color-text-default);
+  font-family: var(--maru-font-family-sans);
+  font-size: var(--maru-font-size-md);
+  line-height: var(--maru-font-line-height-normal);
+}
+
+.root > .item + .item {
+  border-block-start: 1px solid var(--maru-color-border-default);
+}
+
+/* On its own, an item is its own bordered box. */
+.item:not(.root > .item) {
+  border: 1px solid var(--maru-color-border-default);
+  border-radius: var(--maru-radius-md);
+  overflow: hidden;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--maru-space-3);
+  padding: var(--maru-space-3) var(--maru-space-4);
+  font-weight: var(--maru-font-weight-medium);
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover {
+  background-color: var(--maru-color-bg-muted);
+}
+
+.summary:focus-visible {
+  outline: var(--maru-focus-ring-width) solid var(--maru-color-focus-ring);
+  outline-offset: calc(-1 * var(--maru-focus-ring-width));
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+}
+
+.chevron {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-inline-end: 2px solid currentcolor;
+  border-block-end: 2px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+.item[open] > .summary > .chevron {
+  transform: rotate(-135deg);
+}
+
+.panel {
+  padding: var(--maru-space-1) var(--maru-space-4) var(--maru-space-4);
+  color: var(--maru-color-text-muted);
+  font-size: var(--maru-font-size-sm);
+}
+
+.item[data-disabled] > .summary {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.item[data-disabled] > .summary:hover {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chevron {
+    transition: transform var(--maru-motion-duration-fast) var(--maru-motion-easing-standard);
+  }
+}
+
+@media (forced-colors: active) {
+  .summary:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .root,
+  .item:not(.root > .item) {
+    border-color: CanvasText;
+  }
+}

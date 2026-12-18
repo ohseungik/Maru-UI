@@ -1,4 +1,7 @@
 // Public API. Everything exported here is covered by semver.
+export { Accordion, AccordionItem } from './components/Accordion';
+export type { AccordionItemProps, AccordionProps } from './components/Accordion';
+
 export { Alert } from './components/Alert';
 export type { AlertProps, AlertTone } from './components/Alert';
 export { Badge } from './components/Badge';

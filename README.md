@@ -101,6 +101,7 @@ Scale: --maru-space-4, --maru-radius-md, --maru-font-size-md, --maru-motion-dura
 | Switch         |  ✅  |      ✅       |     ✅      | 직접 구현                   |
 | Radio          |  ✅  |      ✅       |     ✅      | fieldset + 네이티브 radio   |
 | Combobox       |  ✅  |      ✅       |     ✅      | ARIA 1.2 콤보박스, 검색     |
+| Accordion      |  ✅  |      ✅       |     ✅      | 네이티브 details, 단일/다중 |
 | Menu           |  ✅  |      ✅       |     ✅      | 메뉴 버튼 패턴, 타입어헤드  |
 | Badge / Alert  |  ✅  |      ✅       |     ✅      | 톤 4종, Alert는 `live` 선택 |
 | Tabs           |  ✅  |      ✅       |     ✅      | 직접 구현 (roving tabindex) |
@@ -119,7 +120,7 @@ Scale: --maru-space-4, --maru-radius-md, --maru-font-size-md, --maru-motion-dura
 | 구분      | 컴포넌트                                                                            | 이유                                                                                        |
 | --------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | 직접 구현 | Button, Checkbox, Switch, Tabs, Dialog, Select, Tooltip, Popover, Combobox, Menu 등 | 접근성 패턴이 명확하거나, 네이티브 요소(`<input>`, `<dialog>`)가 이미 해결해 주는 부분이 큼 |
-| 래핑      | Menu, DatePicker 등                                                                 | 포지셔닝, 충돌 감지, 스크린리더 호환 등 엣지 케이스가 많아 검증된 구현을 사용               |
+| 래핑      | DatePicker 등                                                                       | 포지셔닝, 충돌 감지, 스크린리더 호환 등 엣지 케이스가 많아 검증된 구현을 사용               |
 
 ## 품질 관리
 
@@ -215,6 +216,7 @@ pnpm changeset    # 변경사항 기록 (릴리스용)
 
 - [x] Combobox (병합됨, 다음 버전 PR로 발행 예정)
 - [x] Menu, MenuItem, MenuSeparator
+- [x] Accordion, AccordionItem (네이티브 `<details>`)
 
 ### 이후
 
