@@ -1,0 +1,72 @@
+.root {
+  font-family: var(--maru-font-family-sans);
+  font-size: var(--maru-font-size-sm);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--maru-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding-inline: var(--maru-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--maru-radius-md);
+  background: transparent;
+  color: var(--maru-color-text-default);
+  font: inherit;
+  font-weight: var(--maru-font-weight-medium);
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--maru-color-bg-muted);
+}
+
+.button:focus-visible {
+  outline: var(--maru-focus-ring-width) solid var(--maru-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.button[aria-current='page'] {
+  border-color: var(--maru-color-border-strong);
+  background-color: var(--maru-color-bg-muted);
+  cursor: default;
+}
+
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button[aria-disabled='true']:hover {
+  background-color: transparent;
+}
+
+.gap {
+  min-width: 1.5rem;
+  text-align: center;
+  color: var(--maru-color-text-muted);
+}
+
+@media (forced-colors: active) {
+  .button[aria-current='page'] {
+    border-color: Highlight;
+    border-width: 2px;
+  }
+
+  .button:focus-visible {
+    outline-color: Highlight;
+  }
+}

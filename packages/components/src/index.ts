@@ -6,6 +6,8 @@ export { Alert } from './components/Alert';
 export type { AlertProps, AlertTone } from './components/Alert';
 export { Badge } from './components/Badge';
 export type { BadgeProps, BadgeSize, BadgeTone } from './components/Badge';
+export { Breadcrumb, BreadcrumbItem } from './components/Breadcrumb';
+export type { BreadcrumbItemProps, BreadcrumbProps } from './components/Breadcrumb';
 export { Button } from './components/Button';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button';
 
@@ -28,6 +30,9 @@ export type { InputProps, InputSize } from './components/Input';
 
 export { Menu, MenuItem, MenuSeparator } from './components/Menu';
 export type { MenuItemProps, MenuPlacement, MenuProps } from './components/Menu';
+export { Pagination } from './components/Pagination';
+export type { PaginationProps } from './components/Pagination';
+
 export { Popover } from './components/Popover';
 export type { PopoverPlacement, PopoverProps } from './components/Popover';
 

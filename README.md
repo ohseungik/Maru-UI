@@ -101,6 +101,8 @@ Scale: --maru-space-4, --maru-radius-md, --maru-font-size-md, --maru-motion-dura
 | Switch         |  ✅  |      ✅       |     ✅      | 직접 구현                   |
 | Radio          |  ✅  |      ✅       |     ✅      | fieldset + 네이티브 radio   |
 | Combobox       |  ✅  |      ✅       |     ✅      | ARIA 1.2 콤보박스, 검색     |
+| Breadcrumb     |  ✅  |      ✅       |     ✅      | nav + ol, aria-current      |
+| Pagination     |  ✅  |      ✅       |     ✅      | 고정 길이 목록, 버튼        |
 | Accordion      |  ✅  |      ✅       |     ✅      | 네이티브 details, 단일/다중 |
 | Menu           |  ✅  |      ✅       |     ✅      | 메뉴 버튼 패턴, 타입어헤드  |
 | Badge / Alert  |  ✅  |      ✅       |     ✅      | 톤 4종, Alert는 `live` 선택 |
@@ -217,6 +219,7 @@ pnpm changeset    # 변경사항 기록 (릴리스용)
 - [x] Combobox (병합됨, 다음 버전 PR로 발행 예정)
 - [x] Menu, MenuItem, MenuSeparator
 - [x] Accordion, AccordionItem (네이티브 `<details>`)
+- [x] Breadcrumb, Pagination
 
 ### 이후
 

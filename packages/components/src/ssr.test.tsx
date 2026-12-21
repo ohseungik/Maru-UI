@@ -4,6 +4,8 @@ import {
   Accordion,
   AccordionItem,
   Alert,
+  Breadcrumb,
+  BreadcrumbItem,
   Badge,
   Button,
   Checkbox,
@@ -13,6 +15,7 @@ import {
   Heading,
   Input,
   Menu,
+  Pagination,
   MenuItem,
   Popover,
   Radio,
@@ -168,6 +171,23 @@ describe('server rendering', () => {
     expect(html.match(/<details[^>]* open=""/g)).toHaveLength(1);
     expect(html.match(/<details[^>]* name="([^"]+)"/g)).toHaveLength(2);
     expect(html).toContain('<summary');
+  });
+
+  it('renders Breadcrumb and Pagination on the server with their landmarks', () => {
+    const html = renderToString(
+      <>
+        <Breadcrumb>
+          <BreadcrumbItem href="/">Home</BreadcrumbItem>
+          <BreadcrumbItem current>Here</BreadcrumbItem>
+        </Breadcrumb>
+        <Pagination pageCount={5} defaultPage={2} />
+      </>,
+    );
+
+    expect(html).toContain('aria-label="Breadcrumb"');
+    expect(html).toContain('aria-current="page"');
+    expect(html).toContain('aria-label="Pagination"');
+    expect(html.match(/aria-current="page"/g)).toHaveLength(2);
   });
 
   it('renders Checkbox and Switch with their native state', () => {

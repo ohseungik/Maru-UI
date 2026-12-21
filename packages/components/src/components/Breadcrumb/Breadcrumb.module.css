@@ -1,0 +1,65 @@
+.root {
+  font-family: var(--maru-font-family-sans);
+  font-size: var(--maru-font-size-sm);
+  line-height: var(--maru-font-line-height-normal);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--maru-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--maru-space-2);
+}
+
+.link {
+  border-radius: var(--maru-radius-sm);
+  color: var(--maru-color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  color: var(--maru-color-text-default);
+}
+
+.link:focus-visible {
+  outline: var(--maru-focus-ring-width) solid var(--maru-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.text {
+  color: var(--maru-color-text-default);
+}
+
+.text[data-current] {
+  font-weight: var(--maru-font-weight-medium);
+}
+
+/* The slash is drawn, not written, so it is not in the text of the page. */
+.separator::before {
+  content: '/';
+  color: var(--maru-color-text-muted);
+}
+
+.item:last-child > .separator {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .link {
+    color: LinkText;
+  }
+
+  .link:focus-visible {
+    outline-color: Highlight;
+  }
+}
