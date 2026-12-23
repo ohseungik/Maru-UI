@@ -21,7 +21,7 @@
     "@playwright/test": "1.56.0",
     "@storybook/addon-a11y": "^10.6.8",
     "@storybook/addon-docs": "^10.6.8",
-    "@storybook/react-vite": "^10.6.8",
+    "@storybook/react-vite": "^11.0.7",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.1.0",
