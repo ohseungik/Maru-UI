@@ -16,6 +16,8 @@ import {
   Input,
   Menu,
   Pagination,
+  Progress,
+  Spinner,
   MenuItem,
   Popover,
   Radio,
@@ -188,6 +190,19 @@ describe('server rendering', () => {
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('aria-label="Pagination"');
     expect(html.match(/aria-current="page"/g)).toHaveLength(2);
+  });
+
+  it('renders Progress and Spinner on the server', () => {
+    const html = renderToString(
+      <>
+        <Progress label="Uploading" />
+        <Spinner />
+      </>,
+    );
+
+    expect(html).toContain('<progress');
+    expect(html).not.toContain('value=');
+    expect(html).toContain('role="status"');
   });
 
   it('renders Checkbox and Switch with their native state', () => {

@@ -1,0 +1,114 @@
+/*
+ * A native <progress>, restyled. Engines name its parts differently, and a rule with a selector
+ * one engine does not know is dropped whole, so each engine gets its own rules.
+ */
+.root {
+  display: flex;
+  align-items: center;
+  gap: var(--maru-space-3);
+  font-family: var(--maru-font-family-sans);
+  font-size: var(--maru-font-size-sm);
+}
+
+.bar {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 0.5rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--maru-color-bg-muted);
+  color: var(--maru-color-action-bg);
+}
+
+.root[data-size='sm'] > .bar {
+  height: 0.25rem;
+}
+
+.bar::-webkit-progress-bar {
+  background-color: var(--maru-color-bg-muted);
+}
+
+.bar::-webkit-progress-value {
+  border-radius: 999px;
+  background-color: var(--maru-color-action-bg);
+}
+
+.bar::-moz-progress-bar {
+  border-radius: 999px;
+  background-color: var(--maru-color-action-bg);
+}
+
+/* Unknown value: a block that travels along the track. */
+.bar:indeterminate::-webkit-progress-bar {
+  background-image: linear-gradient(var(--maru-color-action-bg), var(--maru-color-action-bg));
+  background-repeat: no-repeat;
+  background-size: 40% 100%;
+  background-position: 50% 0;
+}
+
+/* Firefox draws the indeterminate value part across the whole track. */
+.bar:indeterminate::-moz-progress-bar {
+  background-color: transparent;
+  background-image: linear-gradient(var(--maru-color-action-bg), var(--maru-color-action-bg));
+  background-repeat: no-repeat;
+  background-size: 40% 100%;
+  background-position: 50% 0;
+}
+
+.value {
+  min-width: 4ch;
+  color: var(--maru-color-text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar:indeterminate::-webkit-progress-bar {
+    animation: travel 1.4s ease-in-out infinite alternate;
+  }
+
+  .bar:indeterminate::-moz-progress-bar {
+    animation: travel 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes travel {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .bar {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+
+  .bar::-webkit-progress-bar {
+    background-color: Canvas;
+  }
+
+  .bar::-webkit-progress-value {
+    background-color: Highlight;
+  }
+
+  .bar::-moz-progress-bar {
+    background-color: Highlight;
+  }
+
+  .bar:indeterminate::-webkit-progress-bar {
+    background-image: linear-gradient(Highlight, Highlight);
+  }
+
+  .bar:indeterminate::-moz-progress-bar {
+    background-color: transparent;
+    background-image: linear-gradient(Highlight, Highlight);
+  }
+}

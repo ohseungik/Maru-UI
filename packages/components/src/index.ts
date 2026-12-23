@@ -33,6 +33,9 @@ export type { MenuItemProps, MenuPlacement, MenuProps } from './components/Menu'
 export { Pagination } from './components/Pagination';
 export type { PaginationProps } from './components/Pagination';
 
+export { Progress } from './components/Progress';
+export type { ProgressProps } from './components/Progress';
+
 export { Popover } from './components/Popover';
 export type { PopoverPlacement, PopoverProps } from './components/Popover';
 
@@ -43,6 +46,9 @@ export type { SelectProps, SelectSize } from './components/Select';
 
 export { Skeleton } from './components/Skeleton';
 export type { SkeletonProps, SkeletonVariant } from './components/Skeleton';
+
+export { Spinner } from './components/Spinner';
+export type { SpinnerProps } from './components/Spinner';
 
 export { Stack } from './components/Stack';
 export type { StackElement, StackGap, StackProps } from './components/Stack';
