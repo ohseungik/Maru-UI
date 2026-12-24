@@ -1,5 +1,16 @@
 # @ohseungik/maru-ui
 
+## 0.4.0
+
+### Minor Changes
+
+- ba80601: Add `Card` (with `CardHeader`, `CardBody` and `CardFooter`) and `Avatar`. `Card` renders as a `div`, `article`, `section` or `li`. `Avatar` shows initials when there is no picture or it fails to load, including a failure that happens before hydration.
+- f51fc98: Add `Progress` and `Spinner`. `Progress` is a restyled native `<progress>` that is indeterminate without a `value`. `Spinner` is a `status` with a translatable hidden label, or `decorative` next to text that already says what is happening; it fades instead of turning when reduced motion is asked for.
+
+### Patch Changes
+
+- @ohseungik/maru-tokens@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes
