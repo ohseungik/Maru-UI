@@ -4,12 +4,18 @@ export type { AccordionItemProps, AccordionProps } from './components/Accordion'
 
 export { Alert } from './components/Alert';
 export type { AlertProps, AlertTone } from './components/Alert';
+export { Avatar } from './components/Avatar';
+export type { AvatarProps } from './components/Avatar';
+
 export { Badge } from './components/Badge';
 export type { BadgeProps, BadgeSize, BadgeTone } from './components/Badge';
 export { Breadcrumb, BreadcrumbItem } from './components/Breadcrumb';
 export type { BreadcrumbItemProps, BreadcrumbProps } from './components/Breadcrumb';
 export { Button } from './components/Button';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button';
+
+export { Card, CardBody, CardFooter, CardHeader } from './components/Card';
+export type { CardProps, CardSectionProps } from './components/Card';
 
 export { Checkbox } from './components/Checkbox';
 export type { CheckboxProps, CheckboxSize } from './components/Checkbox';

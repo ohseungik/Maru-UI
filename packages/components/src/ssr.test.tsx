@@ -4,8 +4,10 @@ import {
   Accordion,
   AccordionItem,
   Alert,
+  Avatar,
   Breadcrumb,
   BreadcrumbItem,
+  Card,
   Badge,
   Button,
   Checkbox,
@@ -203,6 +205,18 @@ describe('server rendering', () => {
     expect(html).toContain('<progress');
     expect(html).not.toContain('value=');
     expect(html).toContain('role="status"');
+  });
+
+  it('renders Card and Avatar on the server', () => {
+    const html = renderToString(
+      <Card as="article">
+        <Avatar name="Grace Hopper" />
+      </Card>,
+    );
+
+    expect(html).toContain('<article');
+    expect(html).toContain('aria-label="Grace Hopper"');
+    expect(html).toContain('GH');
   });
 
   it('renders Checkbox and Switch with their native state', () => {

@@ -1,0 +1,38 @@
+.root {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border: 1px solid var(--maru-color-border-default);
+  border-radius: 50%;
+  background-color: var(--maru-color-bg-muted);
+  color: var(--maru-color-text-default);
+  font-family: var(--maru-font-family-sans);
+  font-size: var(--maru-font-size-sm);
+  font-weight: var(--maru-font-weight-medium);
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.root[data-size='sm'] {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.75rem;
+}
+
+.root[data-size='lg'] {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: var(--maru-font-size-md);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

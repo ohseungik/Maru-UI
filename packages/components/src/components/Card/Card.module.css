@@ -1,0 +1,47 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--maru-space-3);
+  box-sizing: border-box;
+  padding: var(--maru-space-4);
+  border: 1px solid var(--maru-color-border-default);
+  border-radius: var(--maru-radius-md);
+  background-color: var(--maru-color-bg-default);
+  color: var(--maru-color-text-default);
+  font-family: var(--maru-font-family-sans);
+  font-size: var(--maru-font-size-md);
+  line-height: var(--maru-font-line-height-normal);
+  list-style: none;
+}
+
+.root[data-variant='subtle'] {
+  border-color: transparent;
+  background-color: var(--maru-color-bg-subtle);
+}
+
+/* The card spaces its parts, so a heading or paragraph at an edge adds no space of its own. */
+.header > :first-child,
+.body > :first-child,
+.footer > :first-child {
+  margin-block-start: 0;
+}
+
+.header > :last-child,
+.body > :last-child,
+.footer > :last-child {
+  margin-block-end: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--maru-space-2);
+}
+
+/* The subtle variant has only its background, which forced colors removes. */
+@media (forced-colors: active) {
+  .root[data-variant='subtle'] {
+    border-color: CanvasText;
+  }
+}

@@ -105,6 +105,8 @@ Scale: --maru-space-4, --maru-radius-md, --maru-font-size-md, --maru-motion-dura
 | Pagination     |  ✅  |      ✅       |     ✅      | 고정 길이 목록, 버튼        |
 | Progress       |  ✅  |      ✅       |     ✅      | 네이티브 progress, 불확정   |
 | Spinner        |  ✅  |      ✅       |     ✅      | status, 모션 줄이기 대응    |
+| Card           |  ✅  |      ✅       |     ✅      | div/article/section/li      |
+| Avatar         |  ✅  |      ✅       |     ✅      | 이니셜 대체, SSR 실패 처리  |
 | Accordion      |  ✅  |      ✅       |     ✅      | 네이티브 details, 단일/다중 |
 | Menu           |  ✅  |      ✅       |     ✅      | 메뉴 버튼 패턴, 타입어헤드  |
 | Badge / Alert  |  ✅  |      ✅       |     ✅      | 톤 4종, Alert는 `live` 선택 |
@@ -226,6 +228,7 @@ pnpm changeset    # 변경사항 기록 (릴리스용)
 ### 0.4.0 (다음)
 
 - [x] Progress, Spinner
+- [x] Card, Avatar
 
 ### 이후
 
