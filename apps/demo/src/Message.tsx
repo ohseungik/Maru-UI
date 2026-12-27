@@ -1,4 +1,4 @@
-import { Button, Skeleton, Text } from '@ohseungik/maru-ui';
+import { Avatar, Button, Skeleton, Spinner, Text } from '@ohseungik/maru-ui';
 import styles from './App.module.css';
 import type { ChatMessage } from './chat/state';
 
@@ -18,9 +18,14 @@ export function Message({ message, canRegenerate, onCopy, onRegenerate }: Messag
     // While a reply is arriving the item is marked busy. What is announced is the status line in
     // App, not every word.
     <li className={styles.message} data-role={message.role} aria-busy={isStreaming || undefined}>
-      <Text as="strong" size="sm" weight="semibold">
-        {isUser ? 'You' : 'Maru'}
-      </Text>
+      <div className={styles.who}>
+        {/* The name is written beside it, so the avatar and spinner add nothing to hear. */}
+        <Avatar name={isUser ? 'You' : 'Maru'} size="sm" decorative />
+        <Text as="strong" size="sm" weight="semibold">
+          {isUser ? 'You' : 'Maru'}
+        </Text>
+        {isStreaming ? <Spinner size="sm" decorative /> : null}
+      </div>
       <div className={styles.bubble}>
         {isStreaming && message.content === '' ? (
           <Skeleton lines={2} />

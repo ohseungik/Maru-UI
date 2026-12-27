@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chatReducer, lastPrompt, type ChatMessage } from './state';
+import { chatReducer, lastPrompt, transcript, type ChatMessage } from './state';
 
 const sent = chatReducer([], { type: 'send', userId: 'u1', content: 'Hi', assistantId: 'a1' });
 
@@ -66,5 +66,18 @@ describe('lastPrompt', () => {
 
     expect(lastPrompt(state)).toBe('Again');
     expect(lastPrompt([])).toBeUndefined();
+  });
+});
+
+describe('transcript', () => {
+  it('names each speaker and leaves out a reply that has no text yet', () => {
+    expect(transcript(sent)).toBe('You: Hi');
+
+    const answered = chatReducer(sent, { type: 'chunk', id: 'a1', text: 'Hello. ' });
+    expect(transcript(answered)).toBe('You: Hi\n\nMaru: Hello.');
+  });
+
+  it('is empty for an empty conversation', () => {
+    expect(transcript([])).toBe('');
   });
 });

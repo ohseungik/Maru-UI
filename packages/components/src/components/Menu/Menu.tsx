@@ -164,7 +164,11 @@ export function Menu({
   useEffect(() => {
     if (!open) return;
     const items = menuRef.current?.querySelectorAll<HTMLElement>(ITEMS);
-    if (!items || items.length === 0) return;
+    // With every item disabled the menu itself takes focus, so Esc and Tab still close it.
+    if (!items || items.length === 0) {
+      menuRef.current?.focus();
+      return;
+    }
     (openAt.current === 'last' ? items[items.length - 1] : items[0])?.focus();
   }, [open]);
 

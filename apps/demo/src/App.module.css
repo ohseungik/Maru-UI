@@ -41,8 +41,7 @@
 
 .empty {
   display: grid;
-  gap: var(--maru-space-3);
-  justify-items: start;
+  gap: var(--maru-space-4);
   padding: var(--maru-space-8) 0;
 }
 
@@ -62,6 +61,17 @@
 
 .message[data-role='user'] {
   justify-items: end;
+}
+
+/* The avatar and name of a message. The user's sit at the end, with the avatar outermost. */
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--maru-space-2);
+}
+
+.message[data-role='user'] .who {
+  flex-direction: row-reverse;
 }
 
 .bubble {

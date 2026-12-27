@@ -290,6 +290,21 @@ describe('Menu', () => {
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 
+  it('can still be closed with Esc when every item is disabled', async () => {
+    const user = userEvent.setup();
+    render(
+      <Menu trigger={<button type="button">Actions</button>}>
+        <MenuItem disabled>One</MenuItem>
+      </Menu>,
+    );
+    await user.click(screen.getByRole('button'));
+    expect(screen.getByRole('menu')).toHaveFocus();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(screen.getByRole('button')).toHaveFocus();
+  });
+
   it('refuses an item outside a Menu', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     expect(() => render(<MenuItem>Orphan</MenuItem>)).toThrow('inside a <Menu>');

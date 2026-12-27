@@ -67,6 +67,14 @@ export function chatReducer(messages: ChatMessage[], action: ChatAction): ChatMe
   }
 }
 
+/** The conversation as plain text, for copying. Empty replies are left out. */
+export function transcript(messages: ChatMessage[]): string {
+  return messages
+    .filter((message) => message.content !== '')
+    .map((message) => `${message.role === 'user' ? 'You' : 'Maru'}: ${message.content.trim()}`)
+    .join('\n\n');
+}
+
 /** The last thing the user asked, which is what "regenerate" answers again. */
 export function lastPrompt(messages: ChatMessage[]): string | undefined {
   for (let index = messages.length - 1; index >= 0; index -= 1) {

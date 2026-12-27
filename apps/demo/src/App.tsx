@@ -1,8 +1,17 @@
 import {
+  Accordion,
+  AccordionItem,
   Button,
+  Card,
+  CardBody,
+  CardFooter,
+  CardHeader,
   Dialog,
   Field,
   Heading,
+  Menu,
+  MenuItem,
+  MenuSeparator,
   Popover,
   Select,
   Stack,
@@ -13,6 +22,7 @@ import {
 } from '@ohseungik/maru-ui';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import styles from './App.module.css';
+import { transcript } from './chat/state';
 import { SPEEDS, useChat, type Speed } from './chat/useChat';
 import { Message } from './Message';
 import { useTheme } from './theme';
@@ -157,9 +167,22 @@ export function App() {
               Settings
             </Button>
           </Popover>
-          <Button variant="secondary" size="sm" onClick={() => setConfirmOpen(true)}>
-            Clear
-          </Button>
+          <Menu
+            disabled={messages.length === 0}
+            trigger={
+              <Button variant="secondary" size="sm" disabled={messages.length === 0}>
+                Chat
+              </Button>
+            }
+          >
+            <MenuItem disabled={isStreaming} onSelect={() => handleCopy(transcript(messages))}>
+              Copy conversation
+            </MenuItem>
+            <MenuSeparator />
+            <MenuItem tone="danger" onSelect={() => setConfirmOpen(true)}>
+              Clear conversation
+            </MenuItem>
+          </Menu>
         </Stack>
       </header>
 
@@ -176,17 +199,29 @@ export function App() {
         >
           {messages.length === 0 ? (
             <div className={styles.empty}>
-              <Heading level={2} size="md">
-                Ask me about Maru UI
-              </Heading>
-              <Text tone="muted">Pick a question, or type your own below.</Text>
-              <Stack direction="horizontal" gap={2} wrap>
-                {SUGGESTIONS.map((suggestion) => (
-                  <Button key={suggestion} variant="secondary" onClick={() => ask(suggestion)}>
-                    {suggestion}
-                  </Button>
-                ))}
-              </Stack>
+              <Card as="section" aria-labelledby="intro-title">
+                <CardHeader>
+                  <Heading id="intro-title" level={2} size="md">
+                    Ask me about Maru UI
+                  </Heading>
+                </CardHeader>
+                <CardBody>
+                  <Text tone="muted">Pick a question, or type your own below.</Text>
+                </CardBody>
+                <CardFooter>
+                  {SUGGESTIONS.map((suggestion) => (
+                    <Button key={suggestion} variant="secondary" onClick={() => ask(suggestion)}>
+                      {suggestion}
+                    </Button>
+                  ))}
+                </CardFooter>
+              </Card>
+              <Accordion>
+                <AccordionItem title="How this demo works">
+                  Replies are scripted and streamed word by word. There is no model or server behind
+                  it, and nothing you type leaves your browser.
+                </AccordionItem>
+              </Accordion>
             </div>
           ) : (
             <ol className={styles.list}>
