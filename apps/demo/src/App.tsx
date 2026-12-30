@@ -20,7 +20,16 @@ import {
   Textarea,
   useToast,
 } from '@ohseungik/maru-ui';
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type FormEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+} from 'react';
 import styles from './App.module.css';
 import { transcript } from './chat/state';
 import { SPEEDS, useChat, type Speed } from './chat/useChat';
@@ -45,6 +54,8 @@ export function App() {
   const [draft, setDraft] = useState('');
   const [confirmOpen, setConfirmOpen] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const actionRef = useRef<HTMLButtonElement>(null);
+  const actionHadFocus = useRef(false);
   const logRef = useRef<HTMLDivElement>(null);
   const stickToBottom = useRef(true);
   const refocusAfterClose = useRef(false);
@@ -70,6 +81,25 @@ export function App() {
     }
   }, [confirmOpen]);
 
+  // When a reply ends, Stop turns into Send, which is disabled while the field is empty. A disabled
+  // button cannot keep focus, so hand it to the field. Some browsers drop focus the moment the
+  // button is disabled, so `document.activeElement` cannot tell whether it had it.
+  useLayoutEffect(() => {
+    if (!isStreaming && actionHadFocus.current && actionRef.current?.disabled) {
+      actionHadFocus.current = false;
+      inputRef.current?.focus();
+    }
+  }, [isStreaming]);
+
+  const handleActionFocus = () => {
+    actionHadFocus.current = true;
+  };
+
+  const handleActionBlur = (event: FocusEvent<HTMLButtonElement>) => {
+    // Losing focus by being disabled is not the reader moving on.
+    if (!event.currentTarget.disabled) actionHadFocus.current = false;
+  };
+
   const ask = (text: string) => {
     stickToBottom.current = true;
     if (send(text)) setDraft('');
@@ -88,6 +118,14 @@ export function App() {
     if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
     event.preventDefault();
     if (!isStreaming) ask(draft);
+  };
+
+  const handleStop = (event: MouseEvent<HTMLButtonElement>) => {
+    // React turns this same element into the submit button before the click is over, and the
+    // browser would then send whatever is in the field.
+    event.preventDefault();
+    stop();
+    inputRef.current?.focus();
   };
 
   const handleRegenerate = () => {
@@ -260,13 +298,26 @@ export function App() {
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={handleKeyDown}
         />
-        {/* One button changes its job, so focus stays on it when a reply starts. */}
+        {/* One element does both jobs, so the layout does not jump when a reply starts or ends. */}
         {isStreaming ? (
-          <Button type="button" variant="secondary" onClick={stop}>
+          <Button
+            ref={actionRef}
+            type="button"
+            variant="secondary"
+            onClick={handleStop}
+            onFocus={handleActionFocus}
+            onBlur={handleActionBlur}
+          >
             Stop
           </Button>
         ) : (
-          <Button type="submit" disabled={draft.trim() === ''}>
+          <Button
+            ref={actionRef}
+            type="submit"
+            disabled={draft.trim() === ''}
+            onFocus={handleActionFocus}
+            onBlur={handleActionBlur}
+          >
             Send
           </Button>
         )}

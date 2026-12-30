@@ -65,6 +65,8 @@
 | 처음부터 열린 Accordion 항목이 `onOpenChange(true)`를 호출      | 브라우저가 초기 상태에도 `toggle` 이벤트를 보냅니다. 상태가 실제로 바뀐 경우만 알립니다             |
 | 모든 항목이 비활성인 Menu가 Esc로 닫히지 않음                   | 포커스를 받을 항목이 없었습니다. 메뉴 자체가 포커스를 받습니다                                      |
 | 서버에서 렌더한 Avatar 이미지가 실패하면 깨진 채로 남을 수 있음 | React가 붙기 전의 `error` 이벤트는 놓칩니다. 마운트 후 이미지 상태를 한 번 더 확인합니다            |
+| 데모에서 Stop을 누르면 입력해 둔 다음 질문이 전송됨             | 누르는 도중 같은 버튼이 `submit`으로 바뀌었습니다. 기본 동작을 막았습니다. E2E 테스트로 확인        |
+| 답변이 멈추거나 끝나면 키보드 포커스가 사라짐                   | 버튼이 비활성 Send로 바뀌었습니다. 입력창으로 포커스를 옮깁니다. E2E 테스트로 확인                  |
 
 ## 직접 구현 vs 라이브러리 활용
 
@@ -132,6 +134,7 @@ Next.js App Router의 Server Component에서도 import 할 수 있도록 빌드 
 ## 품질 관리
 
 - **타입**: TypeScript strict (`noUncheckedIndexedAccess` 포함)
+- **E2E**: Playwright로 데모의 전송, 중지, 메뉴, 대화상자, 포커스 이동을 실제 Chromium에서 검증합니다. (`apps/demo/e2e`)
 - **단위/인터랙션 테스트**: Vitest + Testing Library. 키보드 조작, 비활성·로딩 상태, 폼 연동을 검증합니다.
 - **접근성**: axe-core 자동 검사, `eslint-plugin-jsx-a11y`, Storybook a11y 패널
 - **색상 대비**: 토큰 테스트가 라이트·다크 양쪽에서 텍스트 4.5:1, 포커스 링·컨트롤 테두리 3:1(WCAG AA)을 검증합니다.
@@ -150,6 +153,7 @@ axe와 jsdom은 스크린리더가 실제로 어떻게 읽는지 알려 주지 �
 | ---------------------------------------------------------------- | ------------------ | ----------------------------------------------------------------------- |
 | [`ci.yml`](./.github/workflows/ci.yml)                           | push, pull request | lint, 포맷, typecheck, 테스트 존재 검사, test, build, 크기, 패키지 검사 |
 | [`next.yml`](./.github/workflows/next.yml)                       | push, pull request | Next.js App Router 예제 빌드와 스모크 테스트                            |
+| [`e2e.yml`](./.github/workflows/e2e.yml)                         | push, pull request | 데모의 핵심 흐름을 실제 브라우저에서 검증                               |
 | [`visual.yml`](./.github/workflows/visual.yml)                   | push, pull request | 스토리 스크린샷 비교                                                    |
 | [`visual-baseline.yml`](./.github/workflows/visual-baseline.yml) | 수동 실행          | 시각 비교 기준 이미지 생성                                              |
 | [`pages.yml`](./.github/workflows/pages.yml)                     | `main` push        | Storybook과 데모를 GitHub Pages에 배포                                  |

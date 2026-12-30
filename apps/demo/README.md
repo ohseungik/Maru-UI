@@ -11,6 +11,16 @@ pnpm --filter @ohseungik/maru-demo build    # apps/demo/dist
 
 Live: <https://ohseungik.github.io/Maru-UI/demo/>
 
+## End-to-end tests
+
+The main flows run in a real Chromium against the production build, on every push and pull request (`.github/workflows/e2e.yml`).
+
+```bash
+pnpm build
+pnpm --filter @ohseungik/maru-demo exec playwright install chromium   # once
+pnpm --filter @ohseungik/maru-demo test:e2e
+```
+
 ## What it shows
 
 - **Streaming without noise.** While a reply arrives, the message is `aria-busy` and a separate status line says "Maru is replying." and "Maru replied.". A screen reader does not read every word.

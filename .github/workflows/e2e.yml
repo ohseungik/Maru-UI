@@ -1,0 +1,53 @@
+name: E2E
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  demo:
+    name: End-to-end tests of the demo
+    # Pinned for the same reason as next.yml: Playwright 1.56 has no browser build for
+    # ubuntu-latest. Move this and @playwright/test together.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # pnpm version comes from "packageManager" in package.json
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Builds the tokens and the components first, then the demo.
+      - name: Build the demo
+        run: pnpm exec turbo run build --filter=@ohseungik/maru-demo
+
+      - name: Install the browser
+        run: pnpm --filter @ohseungik/maru-demo exec playwright install --with-deps chromium
+
+      - name: Run the tests
+        run: pnpm --filter @ohseungik/maru-demo test:e2e
+
+      # The report holds a trace of each failed test.
+      - name: Keep the report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-report
+          path: apps/demo/playwright-report
+          retention-days: 7

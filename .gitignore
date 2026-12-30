@@ -12,6 +12,8 @@ next-env.d.ts
 .turbo/
 .cache/
 coverage/
+playwright-report/
+test-results/
 
 # env / secrets
 .env

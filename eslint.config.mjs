@@ -17,6 +17,8 @@ export default defineConfig([
       '**/storybook-static/**',
       '**/.turbo/**',
       '**/coverage/**',
+      '**/playwright-report/**',
+      '**/test-results/**',
       '**/.next/**',
       '**/next-env.d.ts',
       'pnpm-lock.yaml',
